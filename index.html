@@ -1,0 +1,3709 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asisten Dakwah — by : hype creative studio</title>
+
+  <!-- Google Fonts: Barlow Condensed (Judul Neo-Brutalist), Plus Jakarta Sans (Body Latin) & Amiri (Arab berharakat jelas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Konfigurasi Palet Warna Neo-Brutalist (Sesuai Referensi) & Tipografi Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brutalYellow: '#FFC815',
+            brutalYellowHover: '#F0B800',
+            brutalCream: '#FBF1DA',
+            brutalSurface: '#F8F8F6',
+            brutalInk: '#111111',
+            brutalMuted: '#575757',
+            brutalGreen: '#15803D',
+            brutalOrange: '#EA580C',
+            /* Alias kompatibilitas agar seluruh komponen tetap harmonis */
+            emeraldDeep: '#111111',
+            emeraldDark: '#000000',
+            emeraldSoft: '#FFF6D1',
+            creamWarm: '#F8F8F6',
+            creamCard: '#FFFFFF',
+            goldSoft: '#FFC815',
+            goldLight: '#FBF1DA',
+            inkPrimary: '#111111',
+            inkMuted: '#575757',
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          boxShadow: {
+            brutal: '3px 3px 0px #111111',
+            brutalSm: '2px 2px 0px #111111',
+            brutalYellow: '3px 3px 0px #FFC815',
+            soft: '3px 3px 0px #111111',
+            card: 'none',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       GAYA DASAR NEO-BRUTALISM & TIPOGRAFI ARAB
+       ============================================================ */
+    :root {
+      --mimbar-scale: 1;
+    }
+
+    body {
+      background-color: #F6F6F4;
+      color: #111111;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display-brutal {
+      font-family: 'Barlow Condensed', system-ui, sans-serif;
+      letter-spacing: 0.015em;
+    }
+
+    /* Teks Arab Amiri besar dengan spasi baris lega agar harakat sangat jelas */
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      text-align: right;
+      line-height: 2.35;
+      letter-spacing: 0;
+      word-spacing: 2px;
+      font-size: calc(1.72rem * var(--mimbar-scale));
+    }
+
+    @media (min-width: 768px) {
+      .arabic-text {
+        font-size: calc(1.98rem * var(--mimbar-scale));
+        line-height: 2.45;
+      }
+    }
+
+    /* Teks Latin dinamis untuk Mode Baca Mimbar */
+    .naskah-body {
+      font-size: calc(1.03rem * var(--mimbar-scale));
+      line-height: 1.88;
+    }
+
+    .naskah-heading {
+      font-size: calc(1.32rem * var(--mimbar-scale));
+      line-height: 1.35;
+    }
+
+    .naskah-title {
+      font-size: calc(1.7rem * var(--mimbar-scale));
+      line-height: 1.25;
+    }
+
+    /* Kartu berbingkai hitam tajam ala referensi */
+    .brutal-box {
+      border: 1.5px solid #111111;
+      border-radius: 10px;
+      background-color: #FFFFFF;
+    }
+
+    /* Kartu pilihan interaktif di Langkah 2 */
+    .select-card {
+      border: 1.5px solid #111111;
+      border-radius: 10px;
+      background-color: #FFFFFF;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+    .select-card:hover {
+      background-color: #FFFDF2;
+    }
+    .select-card.active {
+      background-color: #FFFBEB;
+      box-shadow: 3px 3px 0px #111111;
+      transform: translate(-1px, -1px);
+    }
+    .select-card.active .card-bottom-strip {
+      background-color: #FFC815;
+      color: #111111;
+      border-top-color: #111111;
+    }
+    .select-card.active .card-day-pill {
+      background-color: #FFC815;
+      border-color: #111111;
+    }
+
+    /* Kartu pilihan 3 Opsi Konsep/Judul di Langkah 1 */
+    .concept-card {
+      border: 1.5px solid #111111;
+      border-radius: 10px;
+      background-color: #FFFFFF;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+    .concept-card.selected {
+      background-color: #FFFBEB;
+      box-shadow: 3px 3px 0px #111111;
+      transform: translate(-1px, -1px);
+    }
+
+    /* Efek shimmer saat memuat kartu AI */
+    @keyframes shimmerPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    .shimmer-card {
+      animation: shimmerPulse 1.4s ease-in-out infinite;
+    }
+
+    /* Gaya bidang teks yang bisa diedit langsung (Editable Output) */
+    .editable-field[contenteditable="true"] {
+      border-radius: 6px;
+      transition: background-color 0.16s ease, outline-color 0.16s ease;
+      cursor: text;
+      outline: 1.5px dashed transparent;
+      outline-offset: 2px;
+    }
+    .editable-field[contenteditable="true"]:hover {
+      background-color: rgba(255, 200, 21, 0.16);
+      outline-color: #111111;
+    }
+    .editable-field[contenteditable="true"]:focus {
+      background-color: #FFFDF0;
+      outline: 2px solid #111111;
+      outline-offset: 3px;
+    }
+
+    /* Animasi masuk halus antar langkah */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-step {
+      animation: fadeSlideUp 0.24s ease-out forwards;
+    }
+
+    /* ============================================================
+       MODE BACA MIMBAR (LAYAR PENUH & GELAP/TERANG)
+       ============================================================ */
+    body.mimbar-active {
+      overflow: hidden;
+    }
+
+    .mimbar-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      background-color: #FAF9F6;
+      color: #111111;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mimbar-overlay.mimbar-dark {
+      background-color: #101110;
+      color: #F4F4F0;
+    }
+
+    .mimbar-overlay.mimbar-dark .mimbar-toolbar {
+      background-color: #181918;
+      border-color: #343634;
+      color: #F4F4F0;
+    }
+
+    .mimbar-overlay.mimbar-dark .dalil-box {
+      background-color: #191B19 !important;
+      border-color: #FFC815 !important;
+      color: #F4F4F0 !important;
+    }
+
+    .mimbar-overlay.mimbar-dark .dalil-faedah {
+      background-color: #21221B !important;
+      border-color: #5C4E1A !important;
+      color: #ECEAD8 !important;
+    }
+
+    .mimbar-overlay.mimbar-dark .khutbatul-box,
+    .mimbar-overlay.mimbar-dark .doa-box {
+      background-color: #1C1B15 !important;
+      border-color: #FFC815 !important;
+      color: #F4F4F0 !important;
+    }
+
+    .mimbar-overlay.mimbar-dark .jeda-box {
+      background-color: #262210 !important;
+      border-color: #FFC815 !important;
+      color: #FFE484 !important;
+    }
+
+    .mimbar-overlay.mimbar-dark .text-inkPrimary,
+    .mimbar-overlay.mimbar-dark .text-brutalInk,
+    .mimbar-overlay.mimbar-dark .text-emeraldDeep {
+      color: #F7F7F3 !important;
+    }
+
+    .mimbar-overlay.mimbar-dark .text-inkMuted,
+    .mimbar-overlay.mimbar-dark .text-brutalMuted {
+      color: #B5B8B3 !important;
+    }
+
+    .mimbar-overlay.mimbar-dark .section-card,
+    .mimbar-overlay.mimbar-dark .qa-card {
+      background-color: #171817 !important;
+      border-color: #353835 !important;
+    }
+
+    .mimbar-overlay.mimbar-dark .dalil-terjemahan-box {
+      background-color: #121312 !important;
+      border-color: #353835 !important;
+    }
+
+    .mimbar-overlay.mimbar-dark .arabic-text {
+      color: #FFFDF5 !important;
+    }
+
+    /* ============================================================
+       ATURAN CETAK / SIMPAN PDF (@media print)
+       ============================================================ */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        --mimbar-scale: 1 !important;
+      }
+
+      .no-print,
+      .edit-control {
+        display: none !important;
+      }
+
+      .editable-field {
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+
+      #print-area {
+        display: block !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .section-card,
+      .dalil-box,
+      .khutbatul-box,
+      .doa-box,
+      .qa-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+        border: 1px solid #111111 !important;
+      }
+
+      .arabic-text {
+        color: #000000 !important;
+        font-size: 20pt !important;
+        line-height: 2.2 !important;
+      }
+
+      .naskah-body {
+        color: #111111 !important;
+        font-size: 11.5pt !important;
+        line-height: 1.7 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F4F4F1] text-brutalInk pb-20 sm:pb-24">
+
+  <!-- ============================================================
+       APP SHELL CONTAINER (MOBILE-FIRST CRISP BRUTALISM)
+       ============================================================ -->
+  <div class="w-full max-w-3xl mx-auto min-h-screen bg-white sm:my-5 sm:border-[1.5px] sm:border-brutalInk sm:rounded-2xl sm:shadow-brutal flex flex-col overflow-x-clip">
+
+    <!-- ==================== TOP APP BAR (ALA REFERENSI) ==================== -->
+    <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b-[1.5px] border-brutalInk/15 px-4 sm:px-6 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Tombol Kiri: Kembali / Beranda (Kotak Berbingkai Hitam ala Referensi) -->
+        <button
+          type="button"
+          id="top-back-btn"
+          onclick="handleTopBackButton()"
+          class="w-10 h-10 rounded-lg border-[1.5px] border-brutalInk bg-white hover:bg-brutalYellow active:translate-y-[1px] flex items-center justify-center transition cursor-pointer shrink-0"
+          aria-label="Kembali ke langkah sebelumnya"
+          title="Kembali"
+        >
+          <svg class="w-5 h-5 text-brutalInk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+
+        <!-- HIGHLIGHT LOGO HYPE. UTAMA DI TENGAH/KANAN TOP BAR -->
+        <button
+          type="button"
+          onclick="goToStep(1)"
+          class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-brutalInk border-[1.5px] border-brutalInk shadow-brutalYellow hover:-translate-y-0.5 transition cursor-pointer"
+          aria-label="Asisten Dakwah by hype creative studio"
+        >
+          <svg class="h-5 sm:h-[22px] w-auto shrink-0" viewBox="0 0 78 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo hype.">
+            <text x="1" y="19" fill="#FFC815" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="22" letter-spacing="-0.8">hype.</text>
+          </svg>
+          <span class="h-4 w-[1.5px] bg-white/25 hidden xs:inline-block"></span>
+          <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white/95 leading-none">
+            Creative Studio
+          </span>
+        </button>
+
+        <!-- Tombol Kanan: Buka Arsip (Gaya Menu Titik / Lencana Jumlah) -->
+        <button
+          type="button"
+          onclick="openArchiveDrawer()"
+          class="inline-flex items-center gap-1.5 h-10 px-3 rounded-lg border-[1.5px] border-brutalInk bg-white hover:bg-brutalCream active:translate-y-[1px] text-xs font-extrabold text-brutalInk transition cursor-pointer shrink-0"
+          aria-label="Buka Arsip Materi Saya"
+          title="Arsip Saya"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span class="hidden sm:inline">ARSIP</span>
+          <span
+            id="archive-count-badge"
+            class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded bg-brutalYellow border border-brutalInk text-brutalInk text-[11px] font-black"
+          >0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== HERO TITLE & YELLOW STATUS CARD (ALA REFERENSI) ==================== -->
+    <section class="no-print px-4 sm:px-6 pt-5 pb-2 space-y-4">
+      <!-- Baris Judul Besar Condensed + Dual Square Accent khas Referensi -->
+      <div class="flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <h1 class="font-display-brutal text-3xl sm:text-4xl font-black uppercase text-brutalInk leading-none tracking-tight">
+            ASISTEN DAKWAH
+          </h1>
+          <p class="text-xs sm:text-sm text-brutalMuted mt-1.5 leading-snug">
+            <span class="font-bold text-brutalInk">by : hype creative studio</span> — Susun khutbah, kultum &amp; kajian bermanhaj Salaf dengan cepat dan mudah.
+          </p>
+        </div>
+
+        <!-- Ikon Geometris Dual-Square (Hitam & Kuning) persis seperti di sudut kanan judul referensi -->
+        <div class="relative w-8 h-8 shrink-0 mt-0.5 select-none" aria-hidden="true">
+          <span class="absolute top-0 left-0 w-4 h-4 bg-brutalInk"></span>
+          <span class="absolute bottom-0 right-0 w-4 h-4 bg-brutalYellow"></span>
+        </div>
+      </div>
+
+      <!-- KARTU KUNING PROGRES & STATUS (TERINSPIRASI KARTU "YOUR POINTS" DI LAYAR TENGAH REFERENSI) -->
+      <div class="rounded-[10px] border-[1.5px] border-brutalInk bg-brutalYellow p-3.5 sm:p-4 shadow-brutalSm">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <!-- Lingkaran Hitam dengan Bintang/Kitab Putih -->
+            <div class="w-12 h-12 rounded-full bg-brutalInk text-brutalYellow flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold text-brutalInk/80 uppercase tracking-wide leading-tight">
+                Standar Ilmiah Sunnah
+              </p>
+              <p id="banner-step-title" class="font-display-brutal text-2xl sm:text-[26px] font-black text-brutalInk uppercase leading-tight truncate">
+                LANGKAH 1 • PILIH MATERI
+              </p>
+              <p class="text-[11px] font-bold text-brutalInk/85">
+                Manhaj Salafus Shalih • Filter Hadits Shahih/Hasan
+              </p>
+            </div>
+          </div>
+
+          <!-- Progress Bar Kanan ala "Next Reward 62%" -->
+          <div class="hidden sm:flex flex-col items-end justify-center shrink-0 w-40">
+            <div class="flex items-center justify-between w-full text-[11px] font-extrabold text-brutalInk mb-1">
+              <span>Progres Naskah</span>
+              <span id="banner-progress-pct">33%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-white border border-brutalInk overflow-hidden">
+              <div id="banner-progress-fill" class="h-full bg-brutalInk transition-all duration-300" style="width: 33%"></div>
+            </div>
+            <button
+              type="button"
+              onclick="openArchiveDrawer()"
+              class="text-[11px] font-extrabold text-brutalInk underline mt-1.5 hover:opacity-75 cursor-pointer"
+            >
+              <span id="banner-archive-text">0 Naskah di Arsip</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bar Progres Compact khusus Layar HP -->
+        <div class="sm:hidden mt-3 pt-2.5 border-t border-brutalInk/20 flex items-center gap-2.5">
+          <div class="flex-1 h-2 rounded-full bg-white border border-brutalInk overflow-hidden">
+            <div id="banner-progress-fill-mobile" class="h-full bg-brutalInk transition-all duration-300" style="width: 33%"></div>
+          </div>
+          <span id="banner-progress-pct-mobile" class="text-[11px] font-black text-brutalInk">33%</span>
+        </div>
+      </div>
+
+      <!-- 3 KOTAK RINGKASAN STEP (ALA 3-KOLOM STATS BOX DI LAYAR KIRI REFERENSI) -->
+      <div class="grid grid-cols-3 rounded-[10px] border-[1.5px] border-brutalInk bg-white divide-x-[1.5px] divide-brutalInk/15 overflow-hidden">
+        <button
+          type="button"
+          onclick="goToStep(1)"
+          id="stepper-btn-1"
+          class="py-2.5 px-2 text-center transition cursor-pointer bg-brutalCream"
+        >
+          <span id="stepper-num-1" class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-brutalInk text-brutalYellow text-xs font-black mb-1">1</span>
+          <p class="text-xs sm:text-sm font-extrabold text-brutalInk leading-tight">Materi</p>
+          <p class="text-[10px] text-brutalMuted font-semibold">Pilih Sumber</p>
+        </button>
+
+        <button
+          type="button"
+          onclick="handleStepperClick(2)"
+          id="stepper-btn-2"
+          class="py-2.5 px-2 text-center transition cursor-pointer bg-white hover:bg-brutalSurface"
+        >
+          <span id="stepper-num-2" class="inline-flex items-center justify-center w-6 h-6 rounded-md border-[1.5px] border-brutalInk bg-white text-brutalInk text-xs font-black mb-1">2</span>
+          <p class="text-xs sm:text-sm font-extrabold text-brutalMuted leading-tight">Acara</p>
+          <p class="text-[10px] text-brutalMuted font-semibold">Atur Format</p>
+        </button>
+
+        <button
+          type="button"
+          onclick="handleStepperClick(3)"
+          id="stepper-btn-3"
+          class="py-2.5 px-2 text-center transition cursor-pointer bg-white hover:bg-brutalSurface"
+        >
+          <span id="stepper-num-3" class="inline-flex items-center justify-center w-6 h-6 rounded-md border-[1.5px] border-brutalInk bg-white text-brutalInk text-xs font-black mb-1">3</span>
+          <p class="text-xs sm:text-sm font-extrabold text-brutalMuted leading-tight">Naskah</p>
+          <p class="text-[10px] text-brutalMuted font-semibold">Baca &amp; Edit</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         KONTEN UTAMA WIZARD
+         ============================================================ -->
+    <main class="flex-1 w-full px-4 sm:px-6 py-4 sm:py-5">
+
+      <!-- ==================== LANGKAH 1: SUMBER MATERI ==================== -->
+      <section id="step-1" class="no-print animate-step space-y-6">
+
+        <!-- BAGIAN 1: REKOMENDASI MATERI KAJIAN TERBARU (ALA "RECENT RIDES" LIST CARDS DI REFERENSI) -->
+        <div id="trending-recommendations-box" class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="font-display-brutal text-lg sm:text-xl font-black uppercase text-brutalInk tracking-wide">
+                  REKOMENDASI KAJIAN TERBARU
+                </h2>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-brutalYellow border border-brutalInk text-[10px] font-black text-brutalInk uppercase">
+                  Live Search
+                </span>
+              </div>
+              <p class="text-[11px] sm:text-xs text-brutalMuted mt-0.5">
+                Sumber Web &amp; YouTube Manhaj Salaf (Rumaysho, Ust. Khalid Basalamah, Ust. Syafiq Riza, Ust. Firanda, dll).
+              </p>
+            </div>
+
+            <!-- Tombol Regenerate ala link "View All" Oranye di kanan header referensi -->
+            <button
+              type="button"
+              id="btn-regenerate-trending"
+              onclick="fetchLatestSunnahRecommendations(true)"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-[1.5px] border-brutalInk bg-white hover:bg-brutalYellow active:translate-y-[1px] text-brutalOrange hover:text-brutalInk text-xs font-extrabold transition cursor-pointer shrink-0"
+            >
+              <svg id="icon-regenerate-trending" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+              <span>Regenerate</span>
+            </button>
+          </div>
+
+          <!-- Daftar Kartu Rekomendasi Kajian Terbaru (Gaya Baris Rute Referensi) -->
+          <div id="trending-cards-grid" class="space-y-2.5">
+            <!-- Diisi otomatis oleh Google Search AI -->
+          </div>
+
+          <!-- Daftar Tautan Sumber Grounding Google Search -->
+          <div id="trending-sources-bar" class="hidden pt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-brutalMuted">
+            <!-- Diisi dinamis dari groundingMetadata -->
+          </div>
+        </div>
+
+        <!-- PEMISAH TEGAS -->
+        <div class="flex items-center gap-3">
+          <div class="h-[1.5px] flex-1 bg-brutalInk/15"></div>
+          <span class="font-display-brutal text-xs font-extrabold uppercase tracking-wider text-brutalMuted">
+            ATAU INPUT SUMBER MATERI SENDIRI
+          </span>
+          <div class="h-[1.5px] flex-1 bg-brutalInk/15"></div>
+        </div>
+
+        <!-- 3 TAB PILIHAN SUMBER MATERI (ALA 3-KOLOM "REDEEM REWARDS" CARDS DENGAN STRIP KUNING DI BAWAH) -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3" role="tablist">
+          <!-- Tab 1: Tema / Judul -->
+          <button
+            type="button"
+            role="tab"
+            id="tab-btn-tema"
+            onclick="switchSourceTab('tema')"
+            class="source-tab flex flex-col justify-between overflow-hidden rounded-[10px] border-[1.5px] border-brutalInk bg-white shadow-brutalSm text-center transition cursor-pointer"
+          >
+            <div class="p-3 sm:p-4 flex flex-col items-center gap-1.5">
+              <span class="tab-icon-wrap w-10 h-10 rounded-full bg-brutalYellow border-[1.5px] border-brutalInk text-brutalInk flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                </svg>
+              </span>
+              <p class="text-xs sm:text-sm font-extrabold text-brutalInk leading-tight">Dari Tema</p>
+              <p class="text-[10px] sm:text-[11px] text-brutalMuted leading-tight hidden sm:block">Ketik / tema cepat</p>
+            </div>
+            <div class="tab-footer-strip w-full py-1.5 px-2 text-[10px] sm:text-[11px] font-black uppercase border-t-[1.5px] border-brutalInk bg-brutalYellow text-brutalInk">
+              Aktif
+            </div>
+          </button>
+
+          <!-- Tab 2: Kajian YouTube -->
+          <button
+            type="button"
+            role="tab"
+            id="tab-btn-youtube"
+            onclick="switchSourceTab('youtube')"
+            class="source-tab flex flex-col justify-between overflow-hidden rounded-[10px] border-[1.5px] border-brutalInk bg-white hover:bg-brutalSurface text-center transition cursor-pointer"
+          >
+            <div class="p-3 sm:p-4 flex flex-col items-center gap-1.5">
+              <span class="tab-icon-wrap w-10 h-10 rounded-full bg-brutalSurface border-[1.5px] border-brutalInk text-brutalInk flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="4" />
+                  <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <p class="text-xs sm:text-sm font-extrabold text-brutalInk leading-tight">YouTube</p>
+              <p class="text-[10px] sm:text-[11px] text-brutalMuted leading-tight hidden sm:block">Tempel transkrip</p>
+            </div>
+            <div class="tab-footer-strip w-full py-1.5 px-2 text-[10px] sm:text-[11px] font-black uppercase border-t-[1.5px] border-brutalInk/20 bg-brutalSurface text-brutalMuted">
+              Pilih
+            </div>
+          </button>
+
+          <!-- Tab 3: Bedah Ayat / Hadits -->
+          <button
+            type="button"
+            role="tab"
+            id="tab-btn-dalil"
+            onclick="switchSourceTab('dalil')"
+            class="source-tab flex flex-col justify-between overflow-hidden rounded-[10px] border-[1.5px] border-brutalInk bg-white hover:bg-brutalSurface text-center transition cursor-pointer"
+          >
+            <div class="p-3 sm:p-4 flex flex-col items-center gap-1.5">
+              <span class="tab-icon-wrap w-10 h-10 rounded-full bg-brutalSurface border-[1.5px] border-brutalInk text-brutalInk flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+              </span>
+              <p class="text-xs sm:text-sm font-extrabold text-brutalInk leading-tight">Ayat / Hadits</p>
+              <p class="text-[10px] sm:text-[11px] text-brutalMuted leading-tight hidden sm:block">Bedah dalil inti</p>
+            </div>
+            <div class="tab-footer-strip w-full py-1.5 px-2 text-[10px] sm:text-[11px] font-black uppercase border-t-[1.5px] border-brutalInk/20 bg-brutalSurface text-brutalMuted">
+              Pilih
+            </div>
+          </button>
+        </div>
+
+        <!-- KOTAK PANEL INPUT SUMBER -->
+        <div class="brutal-box p-4 sm:p-5 space-y-5">
+
+          <!-- PANEL TAB 1: DARI TEMA / JUDUL -->
+          <div id="panel-tema" class="space-y-4">
+            <div>
+              <label for="input-tema" class="block text-xs font-extrabold uppercase tracking-wider text-brutalInk mb-2">
+                Tuliskan Tema atau Judul Materi:
+              </label>
+              <input
+                type="text"
+                id="input-tema"
+                oninput="handleSourceInputChange()"
+                onkeydown="if (event.key === 'Enter') { event.preventDefault(); generateConceptOptions(false); }"
+                placeholder="Contoh: Keutamaan Sabar Saat Menghadapi Ujian Hidup"
+                class="w-full px-4 py-3.5 text-sm sm:text-base rounded-lg border-[1.5px] border-brutalInk bg-brutalSurface focus:bg-white focus:outline-none focus:ring-2 focus:ring-brutalYellow transition"
+              />
+            </div>
+
+            <!-- Tombol Cepat Contoh Tema Populer -->
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-brutalMuted mb-2">
+                Klik Cepat Contoh Tema Populer:
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="pickQuickTheme('Keutamaan Sabar dalam Menghadapi Ujian Hidup')" class="px-3 py-2 rounded-lg bg-white hover:bg-brutalYellow border-[1.5px] border-brutalInk text-xs sm:text-sm font-bold text-brutalInk transition cursor-pointer">
+                  Keutamaan Sabar
+                </button>
+                <button type="button" onclick="pickQuickTheme('Bahaya Riba dan Solusi Rezeki Halal yang Berkah')" class="px-3 py-2 rounded-lg bg-white hover:bg-brutalYellow border-[1.5px] border-brutalInk text-xs sm:text-sm font-bold text-brutalInk transition cursor-pointer">
+                  Bahaya Riba
+                </button>
+                <button type="button" onclick="pickQuickTheme('Adab Bertetangga dalam Islam')" class="px-3 py-2 rounded-lg bg-white hover:bg-brutalYellow border-[1.5px] border-brutalInk text-xs sm:text-sm font-bold text-brutalInk transition cursor-pointer">
+                  Adab Bertetangga
+                </button>
+                <button type="button" onclick="pickQuickTheme('Birrul Walidain: Berbakti kepada Kedua Orang Tua')" class="px-3 py-2 rounded-lg bg-white hover:bg-brutalYellow border-[1.5px] border-brutalInk text-xs sm:text-sm font-bold text-brutalInk transition cursor-pointer">
+                  Birrul Walidain
+                </button>
+                <button type="button" onclick="pickQuickTheme('Menjaga Lisan di Era Media Sosial')" class="px-3 py-2 rounded-lg bg-white hover:bg-brutalYellow border-[1.5px] border-brutalInk text-xs sm:text-sm font-bold text-brutalInk transition cursor-pointer">
+                  Menjaga Lisan
+                </button>
+                <button type="button" onclick="pickQuickTheme('Keikhlasan Niat: Kunci Diterimanya Amal')" class="px-3 py-2 rounded-lg bg-white hover:bg-brutalYellow border-[1.5px] border-brutalInk text-xs sm:text-sm font-bold text-brutalInk transition cursor-pointer">
+                  Keikhlasan Niat
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL TAB 2: DARI KAJIAN YOUTUBE -->
+          <div id="panel-youtube" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <!-- Kolom Input YouTube & Transkrip -->
+              <div class="lg:col-span-7 space-y-3.5">
+                <div>
+                  <label for="input-yt-url" class="block text-xs font-extrabold uppercase tracking-wider text-brutalInk mb-1.5">
+                    Link Video YouTube Rujukan (Opsional):
+                  </label>
+                  <input
+                    type="url"
+                    id="input-yt-url"
+                    placeholder="https://www.youtube.com/watch?v=..."
+                    class="w-full px-3.5 py-3 text-sm rounded-lg border-[1.5px] border-brutalInk bg-brutalSurface focus:bg-white focus:outline-none focus:ring-2 focus:ring-brutalYellow transition"
+                  />
+                </div>
+
+                <div>
+                  <label for="input-yt-transcript" class="block text-xs font-extrabold uppercase tracking-wider text-brutalInk mb-1.5">
+                    Tempelkan Transkrip / Ringkasan Kajian:
+                  </label>
+                  <textarea
+                    id="input-yt-transcript"
+                    rows="6"
+                    oninput="handleSourceInputChange()"
+                    placeholder="Tempelkan teks transkrip atau catatan poin kajian dari YouTube di sini. Sistem akan merapikannya sekaligus memverifikasi ulang derajat haditsnya..."
+                    class="w-full px-3.5 py-3 text-sm rounded-lg border-[1.5px] border-brutalInk bg-brutalSurface focus:bg-white focus:outline-none focus:ring-2 focus:ring-brutalYellow transition resize-y"
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Kotak Panduan Visual 3 Langkah (Gaya Cream Card Referensi) -->
+              <div class="lg:col-span-5 bg-brutalCream border-[1.5px] border-brutalInk rounded-[10px] p-4 space-y-3">
+                <div class="flex items-center gap-2 text-brutalInk">
+                  <span class="w-7 h-7 rounded-full bg-brutalYellow border-[1.5px] border-brutalInk flex items-center justify-center text-xs font-black shrink-0">?</span>
+                  <h3 class="text-xs sm:text-sm font-black uppercase tracking-tight">Cara Salin Transkrip YouTube</h3>
+                </div>
+
+                <ol class="space-y-2.5 text-xs text-brutalInk">
+                  <li class="flex items-start gap-2">
+                    <span class="w-5 h-5 rounded bg-brutalInk text-brutalYellow text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <div>
+                      <p class="font-extrabold">Buka Deskripsi Video</p>
+                      <p class="text-brutalMuted mt-0.5">Klik <strong>"...lainnya"</strong> di bawah judul video YouTube.</p>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-5 h-5 rounded bg-brutalInk text-brutalYellow text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <div>
+                      <p class="font-extrabold">Klik "Tampilkan Transkrip"</p>
+                      <p class="text-brutalMuted mt-0.5">Geser ke bawah lalu tekan <strong>"Tampilkan transkrip"</strong>.</p>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-5 h-5 rounded bg-brutalInk text-brutalYellow text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">3</span>
+                    <div>
+                      <p class="font-extrabold">Salin &amp; Tempel di Samping</p>
+                      <p class="text-brutalMuted mt-0.5">Pilih teks, klik <strong>Salin</strong>, lalu tempel di kolom kiri.</p>
+                    </div>
+                  </li>
+                </ol>
+
+                <div class="pt-2 border-t border-brutalInk/20 text-[11px] text-brutalGreen font-extrabold">
+                  ✓ Otomatis menyaring hadits agar hanya Shahih/Hasan.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL TAB 3: BEDAH AYAT / HADITS -->
+          <div id="panel-dalil" class="hidden space-y-4">
+            <div>
+              <label for="input-dalil" class="block text-xs font-extrabold uppercase tracking-wider text-brutalInk mb-2">
+                Masukkan Ayat Al-Qur'an atau Hadits yang Ingin Dibedah:
+              </label>
+              <textarea
+                id="input-dalil"
+                rows="4"
+                oninput="handleSourceInputChange()"
+                placeholder="Contoh: QS. Al-Ashr ayat 1-3 tentang pentingnya waktu, atau Hadits 'Innamal a'malu binniyyat' (HR. Bukhari &amp; Muslim)..."
+                class="w-full px-3.5 py-3 text-sm sm:text-base rounded-lg border-[1.5px] border-brutalInk bg-brutalSurface focus:bg-white focus:outline-none focus:ring-2 focus:ring-brutalYellow transition resize-y"
+              ></textarea>
+            </div>
+
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-brutalMuted mb-2">
+                Contoh Cepat Ayat / Hadits (Klik Langsung ke Langkah 2):
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="pickQuickDalil('QS. Al-Ashr ayat 1–3 tentang kerugian manusia kecuali yang beriman, beramal shalih, dan saling menasihati')" class="px-3 py-2 rounded-lg bg-white hover:bg-brutalYellow border-[1.5px] border-brutalInk text-xs sm:text-sm font-bold text-brutalInk transition cursor-pointer">
+                  QS. Al-Ashr: 1–3
+                </button>
+                <button type="button" onclick="pickQuickDalil('Hadits Arbain ke-1: Sesungguhnya amal itu tergantung niatnya (Innamal a\'malu binniyyat) — HR. Bukhari & Muslim')" class="px-3 py-2 rounded-lg bg-white hover:bg-brutalYellow border-[1.5px] border-brutalInk text-xs sm:text-sm font-bold text-brutalInk transition cursor-pointer">
+                  Hadits Niat (Bukhari-Muslim)
+                </button>
+                <button type="button" onclick="pickQuickDalil('Hadits: Barangsiapa beriman kepada Allah dan hari akhir hendaklah berkata baik atau diam — HR. Bukhari & Muslim')" class="px-3 py-2 rounded-lg bg-white hover:bg-brutalYellow border-[1.5px] border-brutalInk text-xs sm:text-sm font-bold text-brutalInk transition cursor-pointer">
+                  Hadits Berkata Baik atau Diam
+                </button>
+                <button type="button" onclick="pickQuickDalil('QS. Luqman ayat 13–14 tentang larangan syirik dan berbuat baik kepada kedua orang tua')" class="px-3 py-2 rounded-lg bg-white hover:bg-brutalYellow border-[1.5px] border-brutalInk text-xs sm:text-sm font-bold text-brutalInk transition cursor-pointer">
+                  QS. Luqman: 13–14
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Pemicu 3 Opsi Konsep & Judul AI (Khusus Tab Tema / Judul) -->
+          <div id="concept-trigger-bar" class="pt-4 border-t-[1.5px] border-brutalInk/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs text-brutalMuted">
+              <strong class="text-brutalInk">Opsional:</strong> Minta AI buatkan <strong>3 sudut pandang konsep &amp; judul</strong> dari tema di atas.
+            </p>
+            <button
+              type="button"
+              id="btn-generate-concepts"
+              onclick="generateConceptOptions(false)"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-brutalCream hover:bg-brutalYellow border-[1.5px] border-brutalInk shadow-brutalSm text-brutalInk text-xs sm:text-sm font-extrabold transition cursor-pointer shrink-0"
+            >
+              <span>✦</span>
+              <span id="btn-generate-concepts-label">Buat 3 Opsi Konsep &amp; Judul</span>
+            </button>
+          </div>
+
+          <!-- PANEL 3 OPSI KONSEP / JUDUL / TEMA DARI AI -->
+          <div id="concept-options-section" class="hidden pt-4 border-t-[1.5px] border-dashed border-brutalInk/30 space-y-3.5 animate-step">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded bg-brutalInk text-brutalYellow text-[10px] font-black uppercase tracking-wider mb-1">
+                  Rekomendasi Konsep AI (Manhaj Salaf)
+                </span>
+                <h3 class="font-display-brutal text-lg font-black uppercase text-brutalInk">
+                  PILIH 1 DARI 3 OPSI KONSEP &amp; JUDUL
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                id="btn-regenerate-concepts"
+                onclick="generateConceptOptions(true)"
+                class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-brutalYellow border-[1.5px] border-brutalInk text-brutalOrange hover:text-brutalInk text-xs font-extrabold transition cursor-pointer shrink-0"
+              >
+                <svg id="icon-regenerate-concepts" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+                <span>Regenerate (3 Opsi Lain)</span>
+              </button>
+            </div>
+
+            <div id="concept-stale-banner" class="hidden px-3.5 py-2 rounded-lg bg-brutalCream border-[1.5px] border-brutalInk text-xs font-bold text-brutalInk">
+              Materi input baru diubah. Klik <strong>Regenerate</strong> untuk memperbarui 3 opsi konsep.
+            </div>
+
+            <div id="concept-cards-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <!-- Diisi dinamis oleh JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Hint & TOMBOL CTA SPLIT-BOX KHAS REFERENSI (KUNING + KOTAK PANAH HITAM) -->
+        <div class="space-y-2.5">
+          <p id="step1-selection-hint" class="text-xs text-brutalMuted text-center">
+            Tips: Anda bisa memilih rekomendasi kajian terbaru di atas atau langsung lanjut ke Langkah 2.
+          </p>
+
+          <button
+            type="button"
+            id="btn-step1-next"
+            onclick="proceedToStep2()"
+            class="w-full flex items-stretch overflow-hidden rounded-[10px] border-[1.5px] border-brutalInk bg-brutalYellow hover:bg-brutalYellowHover active:translate-y-[1px] shadow-brutal transition cursor-pointer"
+          >
+            <span id="btn-step1-next-label" class="flex-1 py-4 px-5 font-display-brutal text-xl sm:text-2xl font-black uppercase tracking-wide text-brutalInk text-center">
+              LANJUT KE PENGATURAN ACARA
+            </span>
+            <span class="w-14 sm:w-16 bg-brutalInk text-white flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== LANGKAH 2: PENGATURAN ACARA ==================== -->
+      <section id="step-2" class="hidden no-print animate-step space-y-6">
+        <!-- Ringkasan Materi Langkah 1 -->
+        <div class="rounded-[10px] border-[1.5px] border-brutalInk bg-brutalCream px-4 py-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-[10px] font-black uppercase tracking-wider text-brutalMuted">Materi Terpilih:</p>
+            <p id="summary-source-preview" class="text-sm font-extrabold text-brutalInk truncate"></p>
+          </div>
+          <button
+            type="button"
+            onclick="goToStep(1)"
+            class="text-xs font-extrabold text-brutalOrange hover:underline shrink-0 cursor-pointer"
+          >
+            Ubah Materi
+          </button>
+        </div>
+
+        <!-- 1. JENIS ACARA (ALA 3-KOLOM "REDEEM REWARDS" CARDS DENGAN FOOTER STRIP KUNING) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display-brutal text-lg sm:text-xl font-black uppercase text-brutalInk">
+              1. PILIH JENIS ACARA
+            </h3>
+            <span class="text-[11px] font-bold text-brutalMuted">Ketuk 1 kartu</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="group-jenis-acara">
+            <!-- Khutbah Jumat -->
+            <button
+              type="button"
+              onclick="selectOption('jenisAcara', 'Khutbah Jumat', this)"
+              class="select-card active flex flex-col justify-between overflow-hidden text-left sm:text-center cursor-pointer"
+            >
+              <div class="p-4 flex sm:flex-col items-center gap-3 sm:gap-2">
+                <span class="w-11 h-11 rounded-full bg-brutalYellow border-[1.5px] border-brutalInk text-brutalInk flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L4 7v2h16V7l-8-5z"/><path d="M6 9v11h12V9"/><path d="M10 20v-5a2 2 0 0 1 4 0v5"/></svg>
+                </span>
+                <div>
+                  <p class="text-sm sm:text-base font-extrabold text-brutalInk">Khutbah Jumat</p>
+                  <p class="text-[11px] text-brutalMuted mt-0.5 leading-snug">
+                    Khutbah 1, jeda duduk, Khutbah 2 &amp; rukun lengkap.
+                  </p>
+                </div>
+              </div>
+              <div class="card-bottom-strip w-full py-2 px-3 text-[11px] font-black uppercase text-center border-t-[1.5px] border-brutalInk/20 bg-brutalSurface text-brutalMuted">
+                2 Khutbah • Rukun Lengkap
+              </div>
+            </button>
+
+            <!-- Kultum Singkat -->
+            <button
+              type="button"
+              onclick="selectOption('jenisAcara', 'Kultum Singkat (7–10 Menit)', this)"
+              class="select-card flex flex-col justify-between overflow-hidden text-left sm:text-center cursor-pointer"
+            >
+              <div class="p-4 flex sm:flex-col items-center gap-3 sm:gap-2">
+                <span class="w-11 h-11 rounded-full bg-brutalYellow border-[1.5px] border-brutalInk text-brutalInk flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+                <div>
+                  <p class="text-sm sm:text-base font-extrabold text-brutalInk">Kultum Singkat</p>
+                  <p class="text-[11px] text-brutalMuted mt-0.5 leading-snug">
+                    Padat &amp; terukur (±800–1.000 kata) untuk Subuh/Tarawih.
+                  </p>
+                </div>
+              </div>
+              <div class="card-bottom-strip w-full py-2 px-3 text-[11px] font-black uppercase text-center border-t-[1.5px] border-brutalInk/20 bg-brutalSurface text-brutalMuted">
+                7–10 Menit
+              </div>
+            </button>
+
+            <!-- Kajian Tematik -->
+            <button
+              type="button"
+              onclick="selectOption('jenisAcara', 'Kajian Tematik (30–60 Menit)', this)"
+              class="select-card flex flex-col justify-between overflow-hidden text-left sm:text-center cursor-pointer"
+            >
+              <div class="p-4 flex sm:flex-col items-center gap-3 sm:gap-2">
+                <span class="w-11 h-11 rounded-full bg-brutalYellow border-[1.5px] border-brutalInk text-brutalInk flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </span>
+                <div>
+                  <p class="text-sm sm:text-base font-extrabold text-brutalInk">Kajian Tematik</p>
+                  <p class="text-[11px] text-brutalMuted mt-0.5 leading-snug">
+                    Pembahasan mendalam terstruktur per poin syarah ulama.
+                  </p>
+                </div>
+              </div>
+              <div class="card-bottom-strip w-full py-2 px-3 text-[11px] font-black uppercase text-center border-t-[1.5px] border-brutalInk/20 bg-brutalSurface text-brutalMuted">
+                30–60 Menit
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. TARGET AUDIENS (ALA STRIP KALENDER KOTAK DI LAYAR KANAN REFERENSI) -->
+        <div class="space-y-2.5">
+          <h3 class="font-display-brutal text-lg sm:text-xl font-black uppercase text-brutalInk">
+            2. TARGET AUDIENS / JAMAAH
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="group-audiens">
+            <button type="button" onclick="selectOption('audiens', 'Masyarakat Umum', this)" class="select-card active p-3 text-center cursor-pointer">
+              <div class="text-xl mb-1" aria-hidden="true">🕌</div>
+              <p class="text-xs font-extrabold text-brutalInk leading-tight">Masyarakat Umum</p>
+            </button>
+            <button type="button" onclick="selectOption('audiens', 'Anak Muda / Gen Z', this)" class="select-card p-3 text-center cursor-pointer">
+              <div class="text-xl mb-1" aria-hidden="true">✨</div>
+              <p class="text-xs font-extrabold text-brutalInk leading-tight">Anak Muda / Gen Z</p>
+            </button>
+            <button type="button" onclick="selectOption('audiens', 'Pekerja Kantoran', this)" class="select-card p-3 text-center cursor-pointer">
+              <div class="text-xl mb-1" aria-hidden="true">💼</div>
+              <p class="text-xs font-extrabold text-brutalInk leading-tight">Pekerja Kantoran</p>
+            </button>
+            <button type="button" onclick="selectOption('audiens', 'Ibu-Ibu Majelis Taklim', this)" class="select-card p-3 text-center cursor-pointer">
+              <div class="text-xl mb-1" aria-hidden="true">🌿</div>
+              <p class="text-xs font-extrabold text-brutalInk leading-tight">Ibu-Ibu Taklim</p>
+            </button>
+            <button type="button" onclick="selectOption('audiens', 'Pelajar / Remaja', this)" class="select-card p-3 text-center cursor-pointer col-span-2 sm:col-span-1">
+              <div class="text-xl mb-1" aria-hidden="true">📚</div>
+              <p class="text-xs font-extrabold text-brutalInk leading-tight">Pelajar / Remaja</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. GAYA PENYAMPAIAN (ALA KARTU BARIS "DAILY CHALLENGES" DI LAYAR KANAN REFERENSI) -->
+        <div class="space-y-2.5">
+          <h3 class="font-display-brutal text-lg sm:text-xl font-black uppercase text-brutalInk">
+            3. GAYA PENYAMPAIAN
+          </h3>
+          <div class="space-y-2.5" id="group-gaya">
+            <button type="button" onclick="selectOption('gaya', 'Lembut & Menyentuh Hati', this)" class="select-card active w-full p-3.5 flex items-center justify-between gap-3 text-left cursor-pointer">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-10 h-10 rounded-full bg-brutalYellow border-[1.5px] border-brutalInk flex items-center justify-center text-base shrink-0">🤍</span>
+                <div>
+                  <p class="text-sm font-extrabold text-brutalInk">Lembut &amp; Menyentuh Hati</p>
+                  <p class="text-xs text-brutalMuted">Penuh kasih sayang, menenangkan jiwa, mudah meresap.</p>
+                </div>
+              </div>
+              <span class="text-xs font-black text-brutalGreen shrink-0">Kalbu</span>
+            </button>
+
+            <button type="button" onclick="selectOption('gaya', 'Tegas & Menggugah', this)" class="select-card w-full p-3.5 flex items-center justify-between gap-3 text-left cursor-pointer">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-10 h-10 rounded-full bg-brutalYellow border-[1.5px] border-brutalInk flex items-center justify-center text-base shrink-0">🔥</span>
+                <div>
+                  <p class="text-sm font-extrabold text-brutalInk">Tegas &amp; Menggugah</p>
+                  <p class="text-xs text-brutalMuted">Berwibawa, lugas, membangkitkan semangat takwa &amp; muhasabah.</p>
+                </div>
+              </div>
+              <span class="text-xs font-black text-brutalGreen shrink-0">Tegas</span>
+            </button>
+
+            <button type="button" onclick="selectOption('gaya', 'Santai & Membumi', this)" class="select-card w-full p-3.5 flex items-center justify-between gap-3 text-left cursor-pointer">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-10 h-10 rounded-full bg-brutalYellow border-[1.5px] border-brutalInk flex items-center justify-center text-base shrink-0">☕</span>
+                <div>
+                  <p class="text-sm font-extrabold text-brutalInk">Santai &amp; Membumi</p>
+                  <p class="text-xs text-brutalMuted">Mengalir akrab dengan contoh kehidupan sehari-hari.</p>
+                </div>
+              </div>
+              <span class="text-xs font-black text-brutalGreen shrink-0">Akrab</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. OPSI TAMBAHAN TOGGLE (ALA KARTU KREM BONUS DI LAYAR KANAN REFERENSI) -->
+        <div class="rounded-[10px] border-[1.5px] border-brutalInk bg-brutalCream p-4 flex items-center justify-between gap-4">
+          <div class="space-y-0.5">
+            <p class="text-sm font-extrabold text-brutalInk">
+              Sertakan Khutbatul Hajah &amp; Doa Penutup Sunnah
+            </p>
+            <p class="text-xs text-brutalMuted leading-snug">
+              Teks Arab berharakat lengkap, bacaan Latin, dan terjemahan sesuai sunnah.
+            </p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input type="checkbox" id="toggle-khutbatul-hajah" class="sr-only peer" checked />
+            <div class="w-14 h-8 bg-white border-[1.5px] border-brutalInk rounded-full peer peer-checked:bg-brutalYellow after:content-[''] after:absolute after:top-1 after:left-1 after:bg-brutalInk after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:after:translate-x-6"></div>
+          </label>
+        </div>
+
+        <!-- TOMBOL CTA SPLIT-BOX KUNING + HITAM (SUSUN NASKAH) -->
+        <div class="space-y-2.5 pt-1">
+          <button
+            type="button"
+            onclick="generateScript()"
+            id="btn-generate"
+            class="w-full flex items-stretch overflow-hidden rounded-[10px] border-[1.5px] border-brutalInk bg-brutalYellow hover:bg-brutalYellowHover active:translate-y-[1px] shadow-brutal transition cursor-pointer"
+          >
+            <span class="flex-1 py-4 px-5 font-display-brutal text-xl sm:text-2xl font-black uppercase tracking-wide text-brutalInk text-center">
+              SUSUN NASKAH DAKWAH SEKARANG
+            </span>
+            <span class="w-14 sm:w-16 bg-brutalInk text-white flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onclick="goToStep(1)"
+            class="w-full py-3 rounded-[10px] border-[1.5px] border-brutalInk bg-white hover:bg-brutalSurface text-brutalInk text-xs sm:text-sm font-extrabold transition cursor-pointer"
+          >
+            ← Kembali ke Langkah 1
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== LAYAR MEMUAT (LOADING AI) ==================== -->
+      <section id="step-loading" class="hidden no-print animate-step">
+        <div class="brutal-box p-8 sm:p-12 shadow-brutal text-center space-y-5">
+          <div class="w-20 h-20 mx-auto rounded-full bg-brutalYellow border-[2px] border-brutalInk flex items-center justify-center">
+            <svg class="w-10 h-10 text-brutalInk animate-spin" viewBox="0 0 24 24" fill="none">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+              <path class="opacity-95" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+            </svg>
+          </div>
+          <div class="max-w-md mx-auto space-y-2">
+            <h2 class="font-display-brutal text-2xl sm:text-3xl font-black uppercase text-brutalInk">
+              MENYUSUN NASKAH DAKWAH...
+            </h2>
+            <p id="loading-status-text" class="text-sm text-brutalMuted leading-relaxed">
+              Memeriksa kesesuaian dalil Al-Qur'an, menyaring hadits shahih/hasan, dan merapikan syarah ulama salaf...
+            </p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2 pt-1">
+            <span class="px-3 py-1 rounded-md bg-brutalCream border border-brutalInk text-xs font-extrabold text-brutalInk">Manhaj Salafus Shalih</span>
+            <span class="px-3 py-1 rounded-md bg-brutalCream border border-brutalInk text-xs font-extrabold text-brutalInk">Filter Shahih / Hasan</span>
+            <span class="px-3 py-1 rounded-md bg-brutalCream border border-brutalInk text-xs font-extrabold text-brutalInk">Harakat Lengkap</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== LANGKAH 3: HASIL NASKAH ==================== -->
+      <section id="step-3" class="hidden animate-step space-y-5">
+        <!-- Bilah Tombol Aksi Pendakwah (Tidak ikut tercetak) -->
+        <div class="no-print brutal-box p-4 space-y-3.5 shadow-brutalSm">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-brutalInk/15">
+            <div class="flex items-center gap-2 text-xs font-extrabold text-brutalGreen">
+              <span class="w-2.5 h-2.5 rounded-full bg-brutalGreen animate-pulse"></span>
+              <span id="edit-sync-status">Naskah dapat diedit langsung &amp; tersinkronisasi otomatis</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                id="btn-reset-edits"
+                onclick="confirmResetEdits()"
+                class="hidden inline-flex items-center gap-1 text-xs font-extrabold text-brutalOrange hover:underline cursor-pointer"
+                title="Kembalikan teks ke hasil awal AI"
+              >
+                <span>↺ Reset Edit</span>
+              </button>
+              <button
+                type="button"
+                onclick="startNewScript()"
+                class="text-xs font-extrabold text-brutalInk underline hover:text-brutalOrange cursor-pointer"
+              >
+                + Buat Baru
+              </button>
+            </div>
+          </div>
+
+          <!-- Banner Panduan & Toggle Mode Edit -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 bg-brutalCream border-[1.5px] border-brutalInk rounded-lg px-3.5 py-2.5">
+            <div class="flex items-center gap-2 text-xs text-brutalInk">
+              <span aria-hidden="true">✏️</span>
+              <span id="edit-mode-hint"><strong>Mode Edit Aktif:</strong> Ketuk teks mana saja untuk menyunting. Otomatis sinkron ke Mimbar, Cetak &amp; Salin.</span>
+            </div>
+            <button
+              type="button"
+              id="btn-toggle-edit-mode"
+              onclick="toggleEditMode()"
+              class="px-3 py-1.5 rounded-md bg-brutalInk text-brutalYellow text-xs font-black uppercase hover:opacity-90 transition cursor-pointer shrink-0"
+            >
+              Kunci Naskah
+            </button>
+          </div>
+
+          <!-- CTA Utama Mode Baca Mimbar (Split-Box Kuning + Hitam ala Referensi) -->
+          <button
+            type="button"
+            onclick="openMimbarMode()"
+            class="w-full flex items-stretch overflow-hidden rounded-[10px] border-[1.5px] border-brutalInk bg-brutalYellow hover:bg-brutalYellowHover active:translate-y-[1px] shadow-brutalSm transition cursor-pointer"
+          >
+            <span class="flex-1 py-3 px-4 font-display-brutal text-lg sm:text-xl font-black uppercase tracking-wide text-brutalInk text-center">
+              BUKA MODE BACA MIMBAR (LAYAR PENUH)
+            </span>
+            <span class="w-12 sm:w-14 bg-brutalInk text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            </span>
+          </button>
+
+          <!-- 3 Tombol Aksi Sekunder (Q&A Prep, Salin, Cetak/PDF) -->
+          <div class="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              onclick="generateQA()"
+              id="btn-qa-prep"
+              class="flex flex-col sm:flex-row items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-lg bg-brutalCream hover:bg-brutalYellow border-[1.5px] border-brutalInk text-brutalInk font-extrabold text-xs transition cursor-pointer"
+            >
+              <span>💬</span>
+              <span>Prediksi Q&amp;A</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="copyScriptToClipboard()"
+              class="flex flex-col sm:flex-row items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-lg bg-white hover:bg-brutalYellow border-[1.5px] border-brutalInk text-brutalInk font-extrabold text-xs transition cursor-pointer"
+            >
+              <span>📋</span>
+              <span>Salin Teks</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="printManuscript()"
+              class="flex flex-col sm:flex-row items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-lg bg-white hover:bg-brutalYellow border-[1.5px] border-brutalInk text-brutalInk font-extrabold text-xs transition cursor-pointer"
+            >
+              <span>🖨️</span>
+              <span>Cetak / PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Area Naskah Utama (Ikut Tercetak & Dirender Ulang di Mode Mimbar) -->
+        <article id="print-area" class="space-y-4">
+          <div id="script-output-container" class="space-y-4">
+            <!-- Diisi secara dinamis oleh JavaScript -->
+          </div>
+
+          <!-- Bagian Prediksi Tanya Jawab Jamaah (Q&A Prep) -->
+          <div id="qa-section-wrapper" class="hidden space-y-4 pt-2">
+            <!-- Diisi secara dinamis setelah tombol Q&A ditekan -->
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         FOOTER DENGAN HIGHLIGHT LOGO HYPE. & AJAKAN AMAL JARIYAH
+         ============================================================ -->
+    <footer class="no-print mt-auto border-t-[1.5px] border-brutalInk/15 bg-brutalSurface px-4 sm:px-6 py-5">
+      <div class="space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <!-- Sorotan Logo hype. di Footer -->
+            <span class="inline-flex items-center px-3 py-1 rounded-lg bg-brutalInk border-[1.5px] border-brutalInk shadow-brutalYellow">
+              <svg class="h-4 w-auto" viewBox="0 0 78 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo hype.">
+                <text x="1" y="19" fill="#FFC815" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="22" letter-spacing="-0.8">hype.</text>
+              </svg>
+            </span>
+            <div class="leading-tight">
+              <p class="font-display-brutal text-base font-black uppercase text-brutalInk">ASISTEN DAKWAH</p>
+              <p class="text-[11px] font-bold text-brutalMuted">by : hype creative studio</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="shareAppLink()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brutalYellow hover:bg-brutalYellowHover border-[1.5px] border-brutalInk shadow-brutalSm text-brutalInk text-xs font-black uppercase transition cursor-pointer shrink-0"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>Bagikan</span>
+          </button>
+        </div>
+
+        <p class="text-xs text-brutalMuted leading-relaxed pt-3 border-t border-brutalInk/15">
+          <strong class="text-brutalInk">Selalu telaah kembali naskah sebelum naik mimbar.</strong> Bantu sebarkan aplikasi ini kepada para ustadz, khatib, dan rekan pendakwah lainnya agar semakin luas manfaatnya—semoga menjadi amal jariyah bagi kita semua.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================================================
+       BOTTOM NAVIGATION BAR (PERSIS SEPERTI REFERENSI: HOME | ACTIVITY | REWARDS | PROFILE)
+       ============================================================ -->
+  <nav class="no-print fixed bottom-0 inset-x-0 z-30 bg-white border-t-[1.5px] border-brutalInk">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 h-16">
+      <!-- Tab 1: Materi -->
+      <button
+        type="button"
+        id="bnav-1"
+        onclick="goToStep(1)"
+        class="flex flex-col items-center justify-center gap-1 text-[#D99B00] font-extrabold transition cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span class="text-[11px] leading-none">Materi</span>
+      </button>
+
+      <!-- Tab 2: Acara -->
+      <button
+        type="button"
+        id="bnav-2"
+        onclick="handleStepperClick(2)"
+        class="flex flex-col items-center justify-center gap-1 text-brutalInk/70 hover:text-brutalInk font-bold transition cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span class="text-[11px] leading-none">Acara</span>
+      </button>
+
+      <!-- Tab 3: Naskah -->
+      <button
+        type="button"
+        id="bnav-3"
+        onclick="handleStepperClick(3)"
+        class="flex flex-col items-center justify-center gap-1 text-brutalInk/70 hover:text-brutalInk font-bold transition cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        <span class="text-[11px] leading-none">Naskah</span>
+      </button>
+
+      <!-- Tab 4: Arsip -->
+      <button
+        type="button"
+        id="bnav-archive"
+        onclick="openArchiveDrawer()"
+        class="flex flex-col items-center justify-center gap-1 text-brutalInk/70 hover:text-brutalInk font-bold transition cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span class="text-[11px] leading-none">Arsip</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       OVERLAY MODE BACA MIMBAR (LAYAR PENUH)
+       ============================================================ -->
+  <div id="mimbar-overlay" class="mimbar-overlay hidden no-print" role="dialog" aria-modal="true" aria-label="Mode Baca Mimbar">
+    <!-- Bar Progres Membaca -->
+    <div class="w-full h-1.5 bg-brutalInk/15 shrink-0">
+      <div id="mimbar-progress-bar" class="h-full bg-brutalYellow transition-all duration-150" style="width: 0%"></div>
+    </div>
+
+    <!-- Toolbar Kontrol Mimbar -->
+    <div class="mimbar-toolbar bg-white border-b-[1.5px] border-brutalInk px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="closeMimbarMode()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brutalInk text-brutalYellow text-xs sm:text-sm font-black uppercase hover:opacity-90 cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <span>Tutup</span>
+        </button>
+        <span class="hidden md:inline font-display-brutal text-lg font-black uppercase ml-1">MODE BACA MIMBAR</span>
+      </div>
+
+      <!-- Kontrol Ukuran Huruf A- / A+ & Mode Gelap/Terang -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center rounded-lg border-[1.5px] border-brutalInk overflow-hidden bg-white text-brutalInk">
+          <button
+            type="button"
+            onclick="adjustMimbarFont(-0.12)"
+            class="px-3.5 py-2 text-sm font-black hover:bg-brutalYellow transition cursor-pointer"
+            aria-label="Perkecil ukuran huruf"
+          >
+            A-
+          </button>
+          <span id="mimbar-font-indicator" class="px-2.5 text-xs font-extrabold border-x-[1.5px] border-brutalInk select-none">100%</span>
+          <button
+            type="button"
+            onclick="adjustMimbarFont(0.12)"
+            class="px-3.5 py-2 text-sm font-black hover:bg-brutalYellow transition cursor-pointer"
+            aria-label="Perbesar ukuran huruf"
+          >
+            A+
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="toggleMimbarTheme()"
+          id="btn-mimbar-theme"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border-[1.5px] border-brutalInk bg-brutalYellow text-brutalInk font-extrabold text-xs sm:text-sm transition cursor-pointer"
+        >
+          <span id="mimbar-theme-icon" aria-hidden="true">🌙</span>
+          <span id="mimbar-theme-label" class="hidden sm:inline">Gelap</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Konten Baca Mimbar -->
+    <div
+      id="mimbar-scroll-container"
+      onscroll="updateMimbarProgress()"
+      class="flex-1 overflow-y-auto px-4 sm:px-8 py-6 sm:py-10"
+    >
+      <div id="mimbar-content-target" class="max-w-3xl mx-auto space-y-5 pb-20">
+        <!-- Naskah disalin bersih ke sini saat Mode Mimbar dibuka -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       DRAWER ARSIP MATERI SAYA (LOCALSTORAGE)
+       ============================================================ -->
+  <div id="archive-backdrop" onclick="closeArchiveDrawer()" class="fixed inset-0 bg-black/50 z-40 hidden no-print transition-opacity"></div>
+  <aside
+    id="archive-drawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 border-l-[2px] border-brutalInk transform translate-x-full transition-transform duration-300 flex flex-col no-print"
+    aria-label="Arsip Materi Saya"
+  >
+    <div class="bg-brutalYellow text-brutalInk border-b-[1.5px] border-brutalInk px-5 py-4 flex items-center justify-between">
+      <div>
+        <h2 class="font-display-brutal text-2xl font-black uppercase leading-none">ARSIP MATERI SAYA</h2>
+        <p class="text-xs font-bold text-brutalInk/80 mt-0.5">Tersimpan otomatis di perangkat ini tanpa login</p>
+      </div>
+      <button
+        type="button"
+        onclick="closeArchiveDrawer()"
+        class="w-9 h-9 rounded-lg border-[1.5px] border-brutalInk bg-white hover:bg-brutalInk hover:text-white flex items-center justify-center transition cursor-pointer"
+        aria-label="Tutup Arsip"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Kolom Pencarian Arsip -->
+    <div class="p-4 bg-brutalSurface border-b-[1.5px] border-brutalInk/15">
+      <div class="relative">
+        <svg class="w-4 h-4 text-brutalMuted absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input
+          type="text"
+          id="archive-search-input"
+          oninput="renderArchiveList()"
+          placeholder="Cari judul, tema, atau jenis acara..."
+          class="w-full pl-10 pr-4 py-2.5 text-sm rounded-lg border-[1.5px] border-brutalInk bg-white focus:outline-none focus:ring-2 focus:ring-brutalYellow"
+        />
+      </div>
+    </div>
+
+    <!-- Daftar Arsip -->
+    <div id="archive-list-container" class="flex-1 overflow-y-auto p-4 space-y-3 bg-brutalSurface">
+      <!-- Diisi secara dinamis dari localStorage -->
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       MODAL KONFIRMASI KUSTOM (PENGGANTI confirm()) & TOAST NOTIFIKASI
+       ============================================================ -->
+  <div id="custom-modal-backdrop" class="fixed inset-0 bg-black/55 z-[70] hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-xl max-w-sm w-full p-5 border-[2px] border-brutalInk shadow-brutal space-y-4">
+      <h3 id="modal-title" class="font-display-brutal text-2xl font-black uppercase text-brutalInk">KONFIRMASI</h3>
+      <p id="modal-message" class="text-sm text-brutalMuted leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button
+          type="button"
+          onclick="closeCustomModal()"
+          class="px-4 py-2 rounded-lg border-[1.5px] border-brutalInk text-xs font-extrabold uppercase text-brutalInk hover:bg-brutalSurface cursor-pointer"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          id="modal-confirm-btn"
+          class="px-5 py-2 rounded-lg border-[1.5px] border-brutalInk bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold uppercase cursor-pointer"
+        >
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div
+    id="toast-container"
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] pointer-events-none transition-all duration-300 opacity-0 translate-y-4 no-print w-[92%] max-w-md"
+  >
+    <div id="toast-box" class="bg-brutalInk text-white px-4 py-3 rounded-lg shadow-brutalYellow border-[1.5px] border-brutalYellow flex items-center gap-3 text-xs sm:text-sm font-bold">
+      <span id="toast-icon" class="text-brutalYellow">✓</span>
+      <span id="toast-message">Berhasil!</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       LOGIKA APLIKASI & INTEGRASI GEMINI AI
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       1. KONFIGURASI API, TEKS SUNNAH OTENTIK & STATE APLIKASI
+       ============================================================ */
+    const apiKey = ""; // Disediakan secara otomatis oleh lingkungan runtime
+    const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+    const STORAGE_KEY = "asisten_dakwah_sunnah_arsip_v1";
+
+    // Teks Otentik Khutbatul Hajah & Doa Penutup Sunnah (harakat akurat & terverifikasi)
+    const DEFAULT_KHUTBATUL_HAJAH = {
+      arab:
+        "إِنَّ الْحَمْدَ لِلَّهِ نَحْمَدُهُ وَنَسْتَعِينُهُ وَنَسْتَغْفِرُهُ، وَنَعُوذُ بِاللَّهِ مِنْ شُرُورِ أَنْفُسِنَا وَمِنْ سَيِّئَاتِ أَعْمَالِنَا، مَنْ يَهْدِهِ اللَّهُ فَلَا مُضِلَّ لَهُ وَمَنْ يُضْلِلْ فَلَا هَادِيَ لَهُ، وَأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ. أَمَّا بَعْدُ؛",
+      latin:
+        "Innal hamda lillaahi nahmaduhu wa nasta'iinuhu wa nastaghfiruhu, wa na'uudzu billaahi min syuruuri anfusinaa wa min sayyi-aati a'maalinaa. May yahdihillaahu falaa mudhilla lah, wa may yudhlil falaa haadiya lah. Wa asyhadu allaa ilaaha illallaahu wahdahu laa syariika lah, wa asyhadu anna Muhammadan 'abduhu wa rasuuluh. Ammaa ba'du;",
+      arti:
+        "Sesungguhnya segala puji bagi Allah; kami memuji-Nya, memohon pertolongan-Nya, dan memohon ampunan-Nya. Kami berlindung kepada Allah dari keburukan jiwa kami dan kejelekan amal kami. Barangsiapa diberi petunjuk oleh Allah maka tidak ada yang dapat menyesatkannya, dan barangsiapa disesatkan oleh-Nya maka tidak ada yang dapat memberinya petunjuk. Aku bersaksi bahwa tidak ada sesembahan yang berhak disembah selain Allah semata, tiada sekutu bagi-Nya, dan aku bersaksi bahwa Muhammad adalah hamba dan utusan-Nya. Amma ba'du;",
+      sumber: "HR. Abu Dawud no. 2118, At-Tirmidzi no. 1105, An-Nasa'i no. 1404 — Shahih"
+    };
+
+    const DEFAULT_DOA_PENUTUP = {
+      arab:
+        "اللَّهُمَّ اغْفِرْ لِلْمُسْلِمِينَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ. رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ. سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ.",
+      latin:
+        "Allaahummaghfir lil-muslimiina wal-muslimaat, wal-mu'miniina wal-mu'minaat, al-ahyaa-i minhum wal-amwaat. Rabbanaa aatinaa fid-dunyaa hasanatan wa fil-aakhirati hasanatan wa qinaa 'adzaaban-naar. Subhaanakallaahumma wa bihamdika, asyhadu allaa ilaaha illaa anta, astaghfiruka wa atuubu ilaik.",
+      arti:
+        "Ya Allah, ampunilah kaum muslimin dan muslimat, mukminin dan mukminat, baik yang masih hidup maupun yang telah wafat. Ya Rabb kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari siksa neraka. Mahasuci Engkau ya Allah, dengan memuji-Mu aku bersaksi bahwa tiada sesembahan yang berhak disembah kecuali Engkau, aku memohon ampun dan bertaubat kepada-Mu.",
+      sumber: "QS. Al-Baqarah: 201 & Doa Kaffaratul Majelis (HR. At-Tirmidzi no. 3433 — Shahih)"
+    };
+
+    // State utama aplikasi
+    const appState = {
+      currentStep: 1,
+      sourceTab: "tema", // 'tema' | 'youtube' | 'dalil'
+      jenisAcara: "Khutbah Jumat",
+      audiens: "Masyarakat Umum",
+      gaya: "Lembut & Menyentuh Hati",
+      sertakanPembukaPenutup: true,
+
+      // State Rekomendasi Materi Kajian Terbaru (Google Search Grounding)
+      trendingRecommendations: [],
+      trendingSources: [],
+      trendingHistory: [],
+      trendingFocusIndex: 0,
+      isLoadingTrending: false,
+      selectedTrendingItem: null,
+
+      // State 3 Opsi Konsep / Judul / Tema (Langkah 1)
+      conceptOptions: [],
+      selectedConceptIndex: 0,
+      conceptHistory: [],
+      conceptsGeneratedForKey: "",
+      isGeneratingConcepts: false,
+
+      // State Hasil Naskah, Mode Edit & Sinkronisasi
+      currentArchiveId: null,
+      currentManuscript: null,
+      originalManuscriptSnapshot: null,
+      currentQA: null,
+      editModeEnabled: true,
+      hasCustomEdits: false,
+
+      // State Mode Baca Mimbar
+      mimbarScale: 1,
+      mimbarDark: false,
+      isGeneratingQA: false,
+    };
+
+    let loadingInterval = null;
+    let toastTimer = null;
+    let editSyncDebounce = null;
+
+    /* ============================================================
+       2. ATURAN WAJIB KECERDASAN BUATAN (AI GUARDRAILS — MANHAJ SALAF)
+       ============================================================ */
+    const SYSTEM_INSTRUCTION_DAKWAH = `Anda adalah "Asisten Dakwah", asisten penyusun naskah khutbah, kultum, dan kajian Islam berbahasa Indonesia yang sangat disiplin terhadap ilmu syar'i. Anda WAJIB mematuhi seluruh aturan berikut tanpa pengecualian:
+
+1. MANHAJ SALAFUS SHALIH:
+- Seluruh pemahaman ayat Al-Qur'an, hadits, akidah, fikih ibadah/muamalah, tazkiyatun nafs, dan nasihat WAJIB merujuk pada pemahaman generasi terbaik umat ini (Sahabat, Tabi'in, Tabi'ut Tabi'in) dan ulama Ahlus Sunnah wal Jama'ah yang mu'tabar seperti Imam Ahmad bin Hanbal, Ibnu Katsir, Ibnu Rajab Al-Hanbali, Syaikhul Islam Ibnu Taimiyah, Ibnul Qayyim Al-Jauziyah, Imam An-Nawawi, Ibnu Hajar Al-Asqalani, Syaikh Abdurrahman As-Sa'di, Syaikh Abdul Aziz bin Baz, Syaikh Muhammad Nashiruddin Al-Albani, dan Syaikh Muhammad bin Shalih Al-Utsaimin.
+- Hindari pemikiran menyimpang, filsafat kalam, amalan bid'ah, atau takwil yang tidak berdasar pada pemahaman salaf.
+
+2. FILTER DALIL KETAT (HANYA SHAHIH / HASAN):
+- Setiap dalil WAJIB bersumber dari Al-Qur'an atau Hadits berderajat SHAHIH atau HASAN (Muttafaqun 'Alaih, Shahih Al-Bukhari, Shahih Muslim, atau kitab Sunan yang dishahihkan/dihasankan oleh ulama ahli hadits seperti Syaikh Al-Albani).
+- DILARANG KERAS mencantumkan hadits dhaif (lemah), maudhu' (palsu), kisah israiliyat/fiktif tanpa sanad jelas, atau amalan yang tidak ada tuntunannya dari Nabi shallallahu 'alaihi wa sallam.
+- Jika materi bersumber dari transkrip YouTube, Anda WAJIB menyaring dan memverifikasi ulang seluruh hadits di dalamnya; buang hadits yang lemah/palsu dan hanya gunakan dalil yang shahih/hasan.
+
+3. FORMAT WAJIB SETIAP DALIL:
+Setiap ayat atau hadits yang dicantumkan WAJIB memiliki 4 unsur lengkap:
+- teksArab: Teks Arab berharakat lengkap, rapi, dan akurat.
+- terjemahan: Terjemahan bahasa Indonesia yang akurat dan mengalir.
+- sumberDanDerajat: Nama surat & ayat (misal: "QS. Al-Baqarah: 153") atau kitab, nomor hadits, dan derajat hadits (misal: "HR. Bukhari no. 6018 & Muslim no. 47 — Shahih").
+- faedahUlama: Penjelasan singkat (faedah/syarah) menurut ulama salaf yang relevan dengan tema.
+
+4. PENANDA ESTIMASI WAKTU & STRUKTUR ACARA:
+- Setiap bagian naskah WAJIB memiliki penanda durasi bicara yang jelas, misal "[Menit 0–2: Pembuka]".
+- Jika Jenis Acara = "Khutbah Jumat": WAJIB menyusun Khutbah Pertama (ada pujian kepada Allah, syahadat, shalawat, wasiat takwa, ayat Al-Qur'an, dan pembahasan inti), diikuti jeda duduk di antara dua khutbah, lalu Khutbah Kedua (wajib memuat pujian kepada Allah, shalawat kepada Nabi shallallahu 'alaihi wa sallam, wasiat takwa, kesimpulan singkat, dan doa untuk kaum muslimin).
+- Jika Jenis Acara = "Kultum Singkat (7–10 Menit)": Panjang total naskah terukur sekitar 800–1.000 kata, padat, langsung ke inti amal.
+- Jika Jenis Acara = "Kajian Tematik (30–60 Menit)": Pembahasan mendalam dan terstruktur rapi per poin ilmiah dengan penjelasan syarah yang kaya dan aplikatif.
+
+5. BAHASA & PENYAJIAN:
+- Gunakan bahasa Indonesia yang santun, berwibawa, enak dibaca keras di atas mimbar, dan sesuai target audiens serta gaya penyampaian yang dipilih pengguna.`;
+
+    /* ============================================================
+       3. HELPER PANGGILAN GEMINI API (EXPONENTIAL BACKOFF + GROUNDING)
+       ============================================================ */
+    async function callGeminiWithRetry(payload, maxRetries = 4) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(GEMINI_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          if (!response.ok) {
+            if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
+              await new Promise((res) => setTimeout(res, delay));
+              delay *= 2;
+              continue;
+            }
+            const errText = await response.text().catch(() => "");
+            throw new Error(`Layanan AI merespons dengan status ${response.status}. ${errText}`);
+          }
+
+          const data = await response.json();
+          const textPart = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!textPart) {
+            throw new Error("Respons AI kosong atau tidak sesuai format.");
+          }
+          return textPart;
+        } catch (err) {
+          if (
+            attempt < maxRetries &&
+            (err.name === "TypeError" || err.message.includes("429") || err.message.includes("50"))
+          ) {
+            await new Promise((res) => setTimeout(res, delay));
+            delay *= 2;
+            continue;
+          }
+          throw err;
+        }
+      }
+    }
+
+    // Helper khusus panggilan Gemini API dengan Google Search Grounding
+    async function callGeminiGroundedWithRetry(payload, maxRetries = 4) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(GEMINI_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          if (!response.ok) {
+            if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
+              await new Promise((res) => setTimeout(res, delay));
+              delay *= 2;
+              continue;
+            }
+            const errText = await response.text().catch(() => "");
+            throw new Error(`Layanan pencarian AI merespons dengan status ${response.status}. ${errText}`);
+          }
+
+          const data = await response.json();
+          const candidate = data?.candidates?.[0];
+          const textPart = candidate?.content?.parts?.map((p) => p.text || "").join("\n").trim();
+          if (!textPart) {
+            throw new Error("Respons pencarian AI kosong.");
+          }
+
+          // Ekstrak sumber rujukan dari groundingMetadata
+          const sources = [];
+          const seenUris = new Set();
+          const gm = candidate?.groundingMetadata;
+
+          if (gm?.groundingAttributions && Array.isArray(gm.groundingAttributions)) {
+            gm.groundingAttributions.forEach((attr) => {
+              const uri = attr?.web?.uri;
+              const title = attr?.web?.title;
+              if (uri && title && !seenUris.has(uri)) {
+                seenUris.add(uri);
+                sources.push({ uri, title });
+              }
+            });
+          }
+
+          if (gm?.groundingChunks && Array.isArray(gm.groundingChunks)) {
+            gm.groundingChunks.forEach((chunk) => {
+              const uri = chunk?.web?.uri;
+              const title = chunk?.web?.title;
+              if (uri && title && !seenUris.has(uri)) {
+                seenUris.add(uri);
+                sources.push({ uri, title });
+              }
+            });
+          }
+
+          return { text: textPart, sources };
+        } catch (err) {
+          if (
+            attempt < maxRetries &&
+            (err.name === "TypeError" || err.message.includes("429") || err.message.includes("50"))
+          ) {
+            await new Promise((res) => setTimeout(res, delay));
+            delay *= 2;
+            continue;
+          }
+          throw err;
+        }
+      }
+    }
+
+    // Parser defensif untuk mengekstrak JSON dari respons teks
+    function parseJsonSafely(rawText) {
+      if (!rawText) return null;
+      const cleaned = rawText
+        .replace(/```json\s*/gi, "")
+        .replace(/```\s*/g, "")
+        .trim();
+
+      try {
+        return JSON.parse(cleaned);
+      } catch (_) {
+        const firstBrace = cleaned.indexOf("{");
+        const lastBrace = cleaned.lastIndexOf("}");
+        if (firstBrace !== -1 && lastBrace > firstBrace) {
+          return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+        }
+        const firstBracket = cleaned.indexOf("[");
+        const lastBracket = cleaned.lastIndexOf("]");
+        if (firstBracket !== -1 && lastBracket > firstBracket) {
+          return { rekomendasi: JSON.parse(cleaned.slice(firstBracket, lastBracket + 1)) };
+        }
+        throw new Error("Format JSON dari AI tidak dapat dibaca.");
+      }
+    }
+
+    function sanitizeHttpUrl(url) {
+      if (!url || typeof url !== "string") return "";
+      const trimmed = url.trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return "";
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    /* ============================================================
+       4. REKOMENDASI MATERI KAJIAN TERBARU (GOOGLE SEARCH • MANHAJ SALAF)
+       ============================================================ */
+    async function fetchLatestSunnahRecommendations(isRegenerate = false) {
+      if (appState.isLoadingTrending) return;
+      appState.isLoadingTrending = true;
+
+      const grid = document.getElementById("trending-cards-grid");
+      const sourcesBar = document.getElementById("trending-sources-bar");
+      const btnRegen = document.getElementById("btn-regenerate-trending");
+      const iconRegen = document.getElementById("icon-regenerate-trending");
+
+      if (btnRegen) {
+        btnRegen.disabled = true;
+        btnRegen.classList.add("opacity-70");
+      }
+      if (iconRegen) iconRegen.classList.add("animate-spin");
+      if (sourcesBar) sourcesBar.classList.add("hidden");
+
+      // Skeleton loading 3 kartu (gaya list card referensi)
+      if (grid) {
+        grid.innerHTML = [1, 2, 3]
+          .map(
+            () => `
+            <div class="shimmer-card rounded-[10px] border-[1.5px] border-brutalInk bg-white p-3.5 flex items-center gap-3">
+              <div class="flex flex-col items-center gap-1 shrink-0">
+                <span class="w-2.5 h-2.5 bg-brutalOrange rounded-[2px]"></span>
+                <span class="w-0.5 h-6 border-l-2 border-dashed border-brutalInk/30"></span>
+                <span class="w-2.5 h-2.5 bg-brutalInk rounded-[2px]"></span>
+              </div>
+              <div class="flex-1 space-y-2">
+                <div class="h-4 w-3/4 rounded bg-brutalInk/15"></div>
+                <div class="h-3 w-full rounded bg-brutalInk/10"></div>
+                <div class="h-3 w-1/3 rounded bg-brutalYellow/50"></div>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      // Rotasi fokus pencarian saat tombol Regenerate diklik agar variasi kajian selalu segar
+      const focusThemes = [
+        "artikel kajian terbaru di Rumaysho.com, Muslim.or.id, dan video kajian YouTube terbaru Ustadz Khalid Basalamah, Ustadz Syafiq Riza Basalamah, serta Ustadz Firanda Andirja",
+        "kajian YouTube terbaru dan artikel fikih ibadah, keluarga, atau akhlak dari Ustadz Muhammad Nuzul Dzikri, Ustadz Muhammad Abduh Tuasikal (Rumaysho), Ustadz Erwandi Tarmizi, dan Yufid.TV",
+        "kajian terbaru tentang tazkiyatun nafs, akidah, sabar, dan muamalah halal dari Ustadz Firanda Andirja, Ustadz Syafiq Riza Basalamah, Ustadz Khalid Basalamah, Almanhaj.or.id, dan BekalIslam.com",
+        "materi khutbah Jumat dan nasihat keimanan terbaru dari Ustadz Maududi Abdullah, Ustadz Ahmad Zainuddin, Rumaysho.com, dan kajian Sunnah terbaru di YouTube Indonesia"
+      ];
+      const currentFocus = focusThemes[appState.trendingFocusIndex % focusThemes.length];
+      appState.trendingFocusIndex += 1;
+
+      const riwayatHindari =
+        isRegenerate && appState.trendingHistory.length > 0
+          ? `\nPENTING (REGENERATE): Jangan ulangi judul atau topik yang sudah pernah ditampilkan berikut: ${appState.trendingHistory.map((j) => `"${j}"`).join(", ")}. Carikan 3 materi kajian terbaru LAINNYA yang berbeda!`
+          : "";
+
+      const searchSystemPrompt = `Anda adalah kurator materi dakwah bermanhaj Salafus Shalih yang menggunakan Google Search untuk mencari artikel web dan kajian YouTube terbaru yang terpercaya di Indonesia.
+Aturan ketat:
+1. HANYA ambil sumber yang jelas bermanhaj Salaf / Ahlus Sunnah wal Jama'ah yang dikenal luas dan terpercaya, seperti: Rumaysho.com, Muslim.or.id, Almanhaj.or.id, BekalIslam.com, Yufid.TV, Rodja TV, Ustadz Khalid Basalamah, Ustadz Syafiq Riza Basalamah, Ustadz Firanda Andirja, Ustadz Muhammad Abduh Tuasikal, Ustadz Muhammad Nuzul Dzikri, Ustadz Erwandi Tarmizi, Ustadz Maududi Abdullah, Ustadz Ahmad Zainuddin, dll.
+2. Pastikan topiknya nyata ditemukan dari hasil pencarian web/YouTube terbaru, bukan karangan.
+3. Jawab HANYA dalam format JSON valid (tanpa teks penjelasan di luar JSON) dengan struktur:
+{
+  "rekomendasi": [
+    {
+      "judul": "Judul materi kajian yang jelas & siap dijadikan tema dakwah",
+      "sumberNama": "Nama situs atau Ustadz (misal: Rumaysho.com / Ust. Firanda Andirja)",
+      "tipeSumber": "Web" atau "YouTube",
+      "ringkasan": "Ringkasan singkat 1-2 kalimat tentang isi materi & manfaatnya bagi jamaah",
+      "tautan": "URL sumber asli dari hasil pencarian (atau string kosong jika tidak tersedia)"
+    }
+  ]
+}`;
+
+      const searchUserPrompt = `Gunakan Google Search sekarang untuk mencari 3 rekomendasi materi kajian Islam terbaru dari ${currentFocus}. Pastikan ada perpaduan sumber artikel web dan kajian YouTube terbaru yang sangat relevan untuk dijadikan khutbah Jumat, kultum, atau kajian tematik.${riwayatHindari}
+
+Kembalikan tepat 3 item dalam JSON valid sesuai skema.`;
+
+      const payload = {
+        contents: [{ role: "user", parts: [{ text: searchUserPrompt }] }],
+        tools: [{ google_search: {} }],
+        systemInstruction: { parts: [{ text: searchSystemPrompt }] },
+        generationConfig: {
+          temperature: isRegenerate ? 0.8 : 0.45,
+        },
+      };
+
+      try {
+        const { text, sources } = await callGeminiGroundedWithRetry(payload);
+        const parsed = parseJsonSafely(text);
+        const list = Array.isArray(parsed?.rekomendasi) ? parsed.rekomendasi.slice(0, 3) : [];
+        if (list.length === 0) {
+          throw new Error("Daftar rekomendasi kajian terbaru kosong.");
+        }
+
+        appState.trendingRecommendations = list;
+        appState.trendingSources = sources;
+
+        list.forEach((item) => {
+          if (item.judul && !appState.trendingHistory.includes(item.judul)) {
+            appState.trendingHistory.push(item.judul);
+          }
+        });
+        if (appState.trendingHistory.length > 18) {
+          appState.trendingHistory = appState.trendingHistory.slice(-18);
+        }
+
+        renderTrendingRecommendations();
+        if (isRegenerate) {
+          showToast("3 rekomendasi materi kajian terbaru berhasil diperbarui!", "success");
+        }
+      } catch (err) {
+        console.error("Gagal memuat rekomendasi kajian terbaru:", err);
+        if (grid) {
+          grid.innerHTML = `
+            <div class="rounded-[10px] border-[1.5px] border-brutalInk bg-brutalCream p-4 text-center space-y-2">
+              <p class="text-xs sm:text-sm font-bold text-brutalInk">
+                Belum dapat memuat rekomendasi kajian terbaru dari Google Search saat ini.
+              </p>
+              <button
+                type="button"
+                onclick="fetchLatestSunnahRecommendations(true)"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brutalYellow border-[1.5px] border-brutalInk text-brutalInk text-xs font-black uppercase cursor-pointer"
+              >
+                <span>Coba Muat Ulang</span>
+              </button>
+            </div>
+          `;
+        }
+        if (isRegenerate) {
+          showToast("Gagal memperbarui rekomendasi terbaru. Silakan coba lagi.", "error");
+        }
+      } finally {
+        appState.isLoadingTrending = false;
+        if (btnRegen) {
+          btnRegen.disabled = false;
+          btnRegen.classList.remove("opacity-70");
+        }
+        if (iconRegen) iconRegen.classList.remove("animate-spin");
+      }
+    }
+
+    function renderTrendingRecommendations() {
+      const grid = document.getElementById("trending-cards-grid");
+      const sourcesBar = document.getElementById("trending-sources-bar");
+      if (!grid) return;
+
+      // Render kartu baris vertikal ala "RECENT RIDES" pada gambar referensi
+      grid.innerHTML = appState.trendingRecommendations
+        .map((item, idx) => {
+          const isYT = String(item.tipeSumber || "").toLowerCase().includes("youtube");
+          const safeUrl = sanitizeHttpUrl(item.tautan);
+          return `
+            <div
+              onclick="applyTrendingRecommendation(${idx})"
+              role="button"
+              tabindex="0"
+              onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); applyTrendingRecommendation(${idx}); }"
+              class="group rounded-[10px] border-[1.5px] border-brutalInk bg-white hover:bg-brutalCream hover:shadow-brutalSm p-3.5 transition cursor-pointer flex items-center justify-between gap-3"
+            >
+              <div class="flex items-stretch gap-3 min-w-0 flex-1">
+                <!-- Indikator Rute Kotak Oranye -> Garis Putus -> Kotak Hitam khas Referensi -->
+                <div class="flex flex-col items-center justify-between py-1 shrink-0" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 bg-brutalOrange"></span>
+                  <span class="w-px flex-1 border-l-[1.5px] border-dashed border-brutalInk/40 my-1"></span>
+                  <span class="w-2.5 h-2.5 bg-brutalInk"></span>
+                </div>
+
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="text-sm font-extrabold text-brutalInk leading-snug group-hover:underline">
+                      ${escapeHtml(item.judul)}
+                    </h4>
+                    <span class="shrink-0 text-[10px] font-black uppercase px-2 py-0.5 rounded border border-brutalInk ${isYT ? "bg-brutalYellow text-brutalInk" : "bg-brutalSurface text-brutalInk"}">
+                      ${isYT ? "▶ YouTube" : "🌐 Web"}
+                    </span>
+                  </div>
+
+                  <p class="text-xs text-brutalMuted line-clamp-2 leading-snug">
+                    ${escapeHtml(item.ringkasan)}
+                  </p>
+
+                  <div class="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] font-bold text-brutalMuted">
+                    <span class="text-brutalGreen font-extrabold">${escapeHtml(item.sumberNama || "Manhaj Salaf")}</span>
+                    <span>•</span>
+                    <span class="text-brutalInk">Pakai Materi Ini</span>
+                    ${
+                      safeUrl
+                        ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-brutalOrange hover:underline ml-auto" title="Buka sumber asli">Sumber ↗</a>`
+                        : ""
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chevron Kanan ala Referensi -->
+              <span class="w-7 h-7 rounded-md flex items-center justify-center text-brutalInk group-hover:bg-brutalYellow group-hover:border group-hover:border-brutalInk transition shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </span>
+            </div>
+          `;
+        })
+        .join("");
+
+      if (sourcesBar) {
+        const validSources = (appState.trendingSources || [])
+          .filter((s) => sanitizeHttpUrl(s.uri))
+          .slice(0, 6);
+
+        if (validSources.length > 0) {
+          sourcesBar.innerHTML = `
+            <span class="font-extrabold text-brutalInk mr-1">Sumber Google:</span>
+            ${validSources
+              .map(
+                (s) => `
+                <a
+                  href="${escapeHtml(sanitizeHttpUrl(s.uri))}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-brutalInk/30 bg-white hover:bg-brutalYellow text-brutalInk font-bold transition max-w-[180px] truncate"
+                  title="${escapeHtml(s.title)}"
+                >
+                  <span class="truncate">${escapeHtml(s.title)}</span>
+                  <span class="shrink-0">↗</span>
+                </a>
+              `
+              )
+              .join("")}
+          `;
+          sourcesBar.classList.remove("hidden");
+        } else {
+          sourcesBar.classList.add("hidden");
+        }
+      }
+    }
+
+    function applyTrendingRecommendation(idx) {
+      const item = appState.trendingRecommendations[idx];
+      if (!item) return;
+
+      // Langsung masuk ke Langkah 2 tanpa menampilkan Rekomendasi Konsep AI
+      switchSourceTab("tema", { preserveTrending: true });
+      appState.selectedTrendingItem = item;
+      appState.conceptOptions = [];
+      appState.conceptsGeneratedForKey = "";
+
+      const conceptSection = document.getElementById("concept-options-section");
+      if (conceptSection) conceptSection.classList.add("hidden");
+
+      const inputTema = document.getElementById("input-tema");
+      if (inputTema) {
+        inputTema.value = item.judul;
+      }
+
+      const safeUrl = sanitizeHttpUrl(item.tautan);
+      const ytUrlInput = document.getElementById("input-yt-url");
+      if (ytUrlInput && safeUrl && /youtu\.?be/i.test(safeUrl)) {
+        ytUrlInput.value = safeUrl;
+      }
+
+      showToast(`Materi "${item.judul}" dipilih! Silakan atur jenis acara.`, "success");
+      proceedToStep2();
+    }
+
+    /* ============================================================
+       5. NAVIGASI WIZARD, TAB SUMBER & GENERATOR 3 OPSI KONSEP AI
+       ============================================================ */
+    function switchSourceTab(tab, options = {}) {
+      appState.sourceTab = tab;
+      if (!options.preserveTrending) {
+        appState.selectedTrendingItem = null;
+      }
+
+      const tabs = ["tema", "youtube", "dalil"];
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        const isActive = t === tab;
+
+        if (panel) panel.classList.toggle("hidden", !isActive);
+        if (btn) {
+          const iconWrap = btn.querySelector(".tab-icon-wrap");
+          const strip = btn.querySelector(".tab-footer-strip");
+          if (isActive) {
+            btn.className =
+              "source-tab flex flex-col justify-between overflow-hidden rounded-[10px] border-[1.5px] border-brutalInk bg-white shadow-brutalSm text-center transition cursor-pointer";
+            if (iconWrap) {
+              iconWrap.className =
+                "tab-icon-wrap w-10 h-10 rounded-full bg-brutalYellow border-[1.5px] border-brutalInk text-brutalInk flex items-center justify-center shrink-0";
+            }
+            if (strip) {
+              strip.className =
+                "tab-footer-strip w-full py-1.5 px-2 text-[10px] sm:text-[11px] font-black uppercase border-t-[1.5px] border-brutalInk bg-brutalYellow text-brutalInk";
+              strip.textContent = "Aktif";
+            }
+          } else {
+            btn.className =
+              "source-tab flex flex-col justify-between overflow-hidden rounded-[10px] border-[1.5px] border-brutalInk bg-white hover:bg-brutalSurface text-center transition cursor-pointer";
+            if (iconWrap) {
+              iconWrap.className =
+                "tab-icon-wrap w-10 h-10 rounded-full bg-brutalSurface border-[1.5px] border-brutalInk text-brutalInk flex items-center justify-center shrink-0";
+            }
+            if (strip) {
+              strip.className =
+                "tab-footer-strip w-full py-1.5 px-2 text-[10px] sm:text-[11px] font-black uppercase border-t-[1.5px] border-brutalInk/20 bg-brutalSurface text-brutalMuted";
+              strip.textContent = "Pilih";
+            }
+          }
+        }
+      });
+
+      // Sembunyikan fitur 3 Opsi Konsep AI pada tab YouTube & Bedah Ayat/Hadits
+      const conceptTrigger = document.getElementById("concept-trigger-bar");
+      const conceptSection = document.getElementById("concept-options-section");
+      const hint = document.getElementById("step1-selection-hint");
+
+      if (tab === "tema") {
+        if (conceptTrigger) conceptTrigger.classList.remove("hidden");
+        if (conceptSection) {
+          const showExisting =
+            appState.conceptOptions.length > 0 && !appState.selectedTrendingItem;
+          conceptSection.classList.toggle("hidden", !showExisting);
+        }
+        if (hint) {
+          hint.textContent =
+            "Tips: Anda bisa memilih 3 opsi konsep terlebih dahulu atau langsung lanjut ke Langkah 2.";
+        }
+      } else {
+        if (conceptTrigger) conceptTrigger.classList.add("hidden");
+        if (conceptSection) conceptSection.classList.add("hidden");
+        if (hint) {
+          hint.textContent =
+            tab === "youtube"
+              ? "Tempel transkrip/ringkasan kajian YouTube, lalu langsung lanjut ke Pengaturan Acara."
+              : "Masukkan ayat atau hadits pilihan, lalu langsung lanjut ke Pengaturan Acara.";
+        }
+      }
+
+      handleSourceInputChange({ skipResetTrending: Boolean(options.preserveTrending) });
+    }
+
+    function getRawSourceInput() {
+      if (appState.sourceTab === "tema") {
+        const val = (document.getElementById("input-tema")?.value || "").trim();
+        return {
+          tab: "tema",
+          text: val,
+          ytUrl: (document.getElementById("input-yt-url")?.value || "").trim(),
+          key: `tema::${val}`,
+        };
+      }
+      if (appState.sourceTab === "youtube") {
+        const ytUrl = (document.getElementById("input-yt-url")?.value || "").trim();
+        const transcript = (document.getElementById("input-yt-transcript")?.value || "").trim();
+        return {
+          tab: "youtube",
+          text: transcript || ytUrl,
+          ytUrl,
+          transcript,
+          key: `youtube::${ytUrl}::${transcript.slice(0, 120)}`,
+        };
+      }
+      const dalil = (document.getElementById("input-dalil")?.value || "").trim();
+      return {
+        tab: "dalil",
+        text: dalil,
+        ytUrl: "",
+        key: `dalil::${dalil}`,
+      };
+    }
+
+    function getSourceSummary() {
+      if (appState.selectedTrendingItem && appState.selectedTrendingItem.judul) {
+        return `${appState.selectedTrendingItem.judul} (${appState.selectedTrendingItem.sumberNama || "Kajian Terbaru"})`;
+      }
+      const raw = getRawSourceInput();
+      const selectedConcept = appState.conceptOptions[appState.selectedConceptIndex];
+      if (
+        appState.sourceTab === "tema" &&
+        selectedConcept &&
+        selectedConcept.judul &&
+        appState.conceptsGeneratedForKey === raw.key
+      ) {
+        return `${selectedConcept.judul} (${selectedConcept.sudutPandang || "Konsep Terpilih"})`;
+      }
+      if (raw.text) {
+        return raw.text.length > 100 ? raw.text.slice(0, 100) + "..." : raw.text;
+      }
+      return "Belum ada materi dipilih";
+    }
+
+    function handleSourceInputChange(options = {}) {
+      if (!options.skipResetTrending) {
+        appState.selectedTrendingItem = null;
+      }
+      const raw = getRawSourceInput();
+      const staleBanner = document.getElementById("concept-stale-banner");
+      if (
+        appState.sourceTab === "tema" &&
+        appState.conceptOptions.length > 0 &&
+        raw.key !== appState.conceptsGeneratedForKey
+      ) {
+        if (staleBanner) staleBanner.classList.remove("hidden");
+      } else {
+        if (staleBanner) staleBanner.classList.add("hidden");
+      }
+    }
+
+    function pickQuickTheme(themeText) {
+      switchSourceTab("tema");
+      const input = document.getElementById("input-tema");
+      if (input) input.value = themeText;
+      handleSourceInputChange();
+      generateConceptOptions(false);
+    }
+
+    function pickQuickDalil(dalilText) {
+      // Untuk Bedah Ayat / Hadits, tidak menampilkan Rekomendasi Konsep AI — langsung masuk Langkah 2
+      switchSourceTab("dalil");
+      const input = document.getElementById("input-dalil");
+      if (input) input.value = dalilText;
+      appState.conceptOptions = [];
+      appState.conceptsGeneratedForKey = "";
+      showToast("Ayat / Hadits terpilih! Silakan atur jenis acara.", "success");
+      proceedToStep2();
+    }
+
+    async function generateConceptOptions(isRegenerate = false) {
+      if (appState.isGeneratingConcepts) return;
+      const raw = getRawSourceInput();
+
+      if (!raw.text) {
+        if (appState.sourceTab === "tema") {
+          showToast("Silakan ketik tema atau klik contoh tema populer terlebih dahulu.", "error");
+        } else if (appState.sourceTab === "youtube") {
+          showToast("Silakan tempelkan transkrip atau ringkasan kajian YouTube terlebih dahulu.", "error");
+        } else {
+          showToast("Silakan masukkan potongan ayat atau hadits yang ingin dibedah.", "error");
+        }
+        return;
+      }
+
+      appState.isGeneratingConcepts = true;
+      const section = document.getElementById("concept-options-section");
+      const grid = document.getElementById("concept-cards-grid");
+      const btnGen = document.getElementById("btn-generate-concepts");
+      const btnRegen = document.getElementById("btn-regenerate-concepts");
+      const iconRegen = document.getElementById("icon-regenerate-concepts");
+      const staleBanner = document.getElementById("concept-stale-banner");
+
+      if (section) section.classList.remove("hidden");
+      if (staleBanner) staleBanner.classList.add("hidden");
+      if (btnGen) btnGen.disabled = true;
+      if (btnRegen) btnRegen.disabled = true;
+      if (iconRegen) iconRegen.classList.add("animate-spin");
+
+      // Tampilkan 3 kartu skeleton loading
+      if (grid) {
+        grid.innerHTML = [1, 2, 3]
+          .map(
+            () => `
+            <div class="shimmer-card rounded-[10px] border-[1.5px] border-brutalInk bg-brutalSurface p-3.5 space-y-2.5">
+              <div class="h-4 w-24 rounded bg-brutalInk/15"></div>
+              <div class="h-5 w-11/12 rounded bg-brutalInk/20"></div>
+              <div class="h-3 w-full rounded bg-brutalInk/10"></div>
+              <div class="h-6 w-full rounded bg-brutalYellow/50 mt-2"></div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      if (section) {
+        section.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      if (!isRegenerate && raw.key !== appState.conceptsGeneratedForKey) {
+        appState.conceptHistory = [];
+      }
+
+      let sourceContext = "";
+      if (raw.tab === "tema") {
+        sourceContext = `Sumber: Tema / Judul yang dimasukkan pengguna -> "${raw.text}"`;
+      } else if (raw.tab === "youtube") {
+        sourceContext = `Sumber: Kajian YouTube.\nLink: ${raw.ytUrl || "(tidak dicantumkan)"}\nTranskrip / Ringkasan:\n${(raw.transcript || raw.text).slice(0, 6000)}`;
+      } else {
+        sourceContext = `Sumber: Bedah Ayat / Hadits -> "${raw.text}"`;
+      }
+
+      const avoidBlock =
+        isRegenerate && appState.conceptHistory.length > 0
+          ? `\nPENTING (REGENERATE): Jangan ulangi judul yang sudah pernah ditawarkan sebelumnya: ${appState.conceptHistory.map((h) => `"${h}"`).join(", ")}. Berikan 3 sudut pandang dan judul baru yang tetap 100% sesuai Manhaj Salaf.`
+          : "";
+
+      const conceptPrompt = `Berdasarkan materi input pengguna di bawah ini, buatkan tepat 3 opsi konsep/judul/tema dakwah yang berbeda sudut pandangnya (misalnya: 1. Pendekatan Tazkiyatun Nafs / Menyentuh Hati, 2. Pendekatan Praktis / Aplikatif Sehari-hari, 3. Pendekatan Fikih / Pelajaran Ilmiah Mendalam).
+Pastikan setiap konsep berlandaskan Manhaj Salafus Shalih dan menyertakan poros dalil Al-Qur'an atau Hadits Shahih/Hasan yang jelas.
+
+${sourceContext}${avoidBlock}`;
+
+      const payload = {
+        contents: [{ role: "user", parts: [{ text: conceptPrompt }] }],
+        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION_DAKWAH }] },
+        generationConfig: {
+          temperature: isRegenerate ? 0.85 : 0.6,
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              opsiKonsep: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    sudutPandang: { type: "STRING" },
+                    judul: { type: "STRING" },
+                    fokusPembahasan: { type: "STRING" },
+                    porosDalil: { type: "STRING" },
+                  },
+                  required: ["sudutPandang", "judul", "fokusPembahasan", "porosDalil"],
+                },
+              },
+            },
+            required: ["opsiKonsep"],
+          },
+        },
+      };
+
+      try {
+        const rawResp = await callGeminiWithRetry(payload);
+        const parsed = parseJsonSafely(rawResp);
+        const list = Array.isArray(parsed?.opsiKonsep) ? parsed.opsiKonsep.slice(0, 3) : [];
+        if (list.length === 0) {
+          throw new Error("Opsi konsep tidak ditemukan.");
+        }
+
+        appState.conceptOptions = list;
+        appState.selectedConceptIndex = 0;
+        appState.conceptsGeneratedForKey = raw.key;
+
+        list.forEach((opt) => {
+          if (opt.judul && !appState.conceptHistory.includes(opt.judul)) {
+            appState.conceptHistory.push(opt.judul);
+          }
+        });
+        if (appState.conceptHistory.length > 15) {
+          appState.conceptHistory = appState.conceptHistory.slice(-15);
+        }
+
+        renderConceptOptions();
+        showToast(
+          isRegenerate
+            ? "3 opsi konsep & judul baru berhasil dibuat!"
+            : "3 opsi konsep & judul siap dipilih!",
+          "success"
+        );
+      } catch (err) {
+        console.error("Gagal membuat 3 opsi konsep:", err);
+        if (grid) {
+          grid.innerHTML = `
+            <div class="md:col-span-3 rounded-2xl border border-red-200 bg-red-50/70 p-4 text-center space-y-2">
+              <p class="text-xs sm:text-sm font-semibold text-red-700">
+                Gagal memuat 3 opsi konsep dari AI. Anda bisa mencoba lagi atau langsung lanjut ke Langkah 2.
+              </p>
+              <button type="button" onclick="generateConceptOptions(true)" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-bold cursor-pointer">
+                Coba Lagi
+              </button>
+            </div>
+          `;
+        }
+        showToast("Gagal membuat opsi konsep. Silakan coba lagi.", "error");
+      } finally {
+        appState.isGeneratingConcepts = false;
+        if (btnGen) btnGen.disabled = false;
+        if (btnRegen) btnRegen.disabled = false;
+        if (iconRegen) iconRegen.classList.remove("animate-spin");
+      }
+    }
+
+    function renderConceptOptions() {
+      const grid = document.getElementById("concept-cards-grid");
+      const hint = document.getElementById("step1-selection-hint");
+      if (!grid) return;
+
+      grid.innerHTML = appState.conceptOptions
+        .map((opt, idx) => {
+          const isSelected = idx === appState.selectedConceptIndex;
+          return `
+            <button
+              type="button"
+              onclick="selectConceptOption(${idx})"
+              class="concept-card ${isSelected ? "selected" : ""} text-left overflow-hidden flex flex-col justify-between cursor-pointer"
+            >
+              <div class="p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="inline-block px-2 py-0.5 rounded text-[10px] font-black uppercase ${isSelected ? "bg-brutalInk text-brutalYellow" : "bg-brutalCream border border-brutalInk text-brutalInk"}">
+                    Opsi ${idx + 1} • ${escapeHtml(opt.sudutPandang)}
+                  </span>
+                </div>
+                <h4 class="text-sm font-extrabold text-brutalInk leading-snug">
+                  ${escapeHtml(opt.judul)}
+                </h4>
+                <p class="text-xs text-brutalMuted leading-relaxed">
+                  ${escapeHtml(opt.fokusPembahasan)}
+                </p>
+                <p class="text-[11px] font-bold text-brutalGreen pt-1">
+                  📖 ${escapeHtml(opt.porosDalil)}
+                </p>
+              </div>
+              <div class="w-full py-1.5 px-3 text-[11px] font-black uppercase text-center border-t-[1.5px] border-brutalInk ${isSelected ? "bg-brutalYellow text-brutalInk" : "bg-brutalSurface text-brutalMuted"}">
+                ${isSelected ? "✓ Terpilih" : "Pilih Konsep"}
+              </div>
+            </button>
+          `;
+        })
+        .join("");
+
+      const activeOpt = appState.conceptOptions[appState.selectedConceptIndex];
+      if (hint && activeOpt) {
+        hint.innerHTML = `Konsep terpilih: <strong class="text-brutalInk">${escapeHtml(activeOpt.judul)}</strong>`;
+      }
+    }
+
+    function selectConceptOption(idx) {
+      appState.selectedConceptIndex = idx;
+      renderConceptOptions();
+    }
+
+    function proceedToStep2() {
+      const raw = getRawSourceInput();
+      if (!raw.text) {
+        if (appState.sourceTab === "tema") {
+          showToast("Silakan tuliskan tema atau pilih contoh tema populer terlebih dahulu.", "error");
+        } else if (appState.sourceTab === "youtube") {
+          showToast("Silakan tempelkan transkrip atau ringkasan kajian YouTube terlebih dahulu.", "error");
+        } else {
+          showToast("Silakan masukkan ayat atau hadits yang ingin dibedah terlebih dahulu.", "error");
+        }
+        return;
+      }
+
+      const previewEl = document.getElementById("summary-source-preview");
+      if (previewEl) {
+        previewEl.textContent = getSourceSummary();
+      }
+      goToStep(2);
+    }
+
+    function handleStepperClick(targetStep) {
+      if (targetStep === 1) {
+        goToStep(1);
+      } else if (targetStep === 2) {
+        proceedToStep2();
+      } else if (targetStep === 3) {
+        if (appState.currentManuscript) {
+          goToStep(3);
+        } else {
+          showToast("Susun naskah terlebih dahulu atau buka naskah dari Arsip Saya.", "info");
+        }
+      }
+    }
+
+    function selectOption(key, value, buttonEl) {
+      appState[key] = value;
+      if (buttonEl && buttonEl.parentElement) {
+        buttonEl.parentElement.querySelectorAll(".select-card").forEach((card) => {
+          card.classList.remove("active");
+        });
+        buttonEl.classList.add("active");
+      }
+    }
+
+    function handleTopBackButton() {
+      if (appState.currentStep === 3) {
+        goToStep(2);
+      } else if (appState.currentStep === 2) {
+        goToStep(1);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function goToStep(stepNumber) {
+      appState.currentStep = stepNumber;
+      const step1 = document.getElementById("step-1");
+      const step2 = document.getElementById("step-2");
+      const stepLoading = document.getElementById("step-loading");
+      const step3 = document.getElementById("step-3");
+
+      if (step1) step1.classList.toggle("hidden", stepNumber !== 1);
+      if (step2) step2.classList.toggle("hidden", stepNumber !== 2);
+      if (stepLoading) stepLoading.classList.add("hidden");
+      if (step3) step3.classList.toggle("hidden", stepNumber !== 3);
+
+      // Perbarui Banner Progres Kuning Atas (ala "Your Points / Next Reward")
+      const stepTitles = {
+        1: "LANGKAH 1 • PILIH MATERI",
+        2: "LANGKAH 2 • ATUR ACARA",
+        3: "LANGKAH 3 • HASIL NASKAH",
+      };
+      const stepPct = stepNumber === 1 ? "33%" : stepNumber === 2 ? "66%" : "100%";
+      const titleEl = document.getElementById("banner-step-title");
+      const pctEl = document.getElementById("banner-progress-pct");
+      const fillEl = document.getElementById("banner-progress-fill");
+      const pctMob = document.getElementById("banner-progress-pct-mobile");
+      const fillMob = document.getElementById("banner-progress-fill-mobile");
+
+      if (titleEl) titleEl.textContent = stepTitles[stepNumber] || stepTitles[1];
+      if (pctEl) pctEl.textContent = stepPct;
+      if (fillEl) fillEl.style.width = stepPct;
+      if (pctMob) pctMob.textContent = stepPct;
+      if (fillMob) fillMob.style.width = stepPct;
+
+      // Perbarui 3 Kotak Stepper Atas
+      [1, 2, 3].forEach((n) => {
+        const numBadge = document.getElementById(`stepper-num-${n}`);
+        const btn = document.getElementById(`stepper-btn-${n}`);
+        const bnav = document.getElementById(`bnav-${n}`);
+
+        if (btn && numBadge) {
+          const titleP = btn.querySelector("p:first-of-type");
+          if (n === stepNumber) {
+            btn.className = "py-2.5 px-2 text-center transition cursor-pointer bg-brutalCream";
+            numBadge.className =
+              "inline-flex items-center justify-center w-6 h-6 rounded-md bg-brutalInk text-brutalYellow text-xs font-black mb-1";
+            if (titleP) titleP.className = "text-xs sm:text-sm font-extrabold text-brutalInk leading-tight";
+          } else if (n < stepNumber) {
+            btn.className = "py-2.5 px-2 text-center transition cursor-pointer bg-white hover:bg-brutalSurface";
+            numBadge.className =
+              "inline-flex items-center justify-center w-6 h-6 rounded-md bg-brutalYellow border border-brutalInk text-brutalInk text-xs font-black mb-1";
+            if (titleP) titleP.className = "text-xs sm:text-sm font-extrabold text-brutalInk leading-tight";
+          } else {
+            btn.className = "py-2.5 px-2 text-center transition cursor-pointer bg-white hover:bg-brutalSurface";
+            numBadge.className =
+              "inline-flex items-center justify-center w-6 h-6 rounded-md border-[1.5px] border-brutalInk bg-white text-brutalInk text-xs font-black mb-1";
+            if (titleP) titleP.className = "text-xs sm:text-sm font-extrabold text-brutalMuted leading-tight";
+          }
+        }
+
+        // Perbarui Bottom Navigation Bar
+        if (bnav) {
+          if (n === stepNumber) {
+            bnav.className =
+              "flex flex-col items-center justify-center gap-1 text-[#D99B00] font-extrabold transition cursor-pointer";
+          } else {
+            bnav.className =
+              "flex flex-col items-center justify-center gap-1 text-brutalInk/70 hover:text-brutalInk font-bold transition cursor-pointer";
+          }
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showLoadingScreen() {
+      document.getElementById("step-1")?.classList.add("hidden");
+      document.getElementById("step-2")?.classList.add("hidden");
+      document.getElementById("step-3")?.classList.add("hidden");
+      document.getElementById("step-loading")?.classList.remove("hidden");
+
+      const statusEl = document.getElementById("loading-status-text");
+      const messages = [
+        "Memeriksa kesesuaian dalil Al-Qur'an dan menyaring hadits shahih/hasan...",
+        "Menyelaraskan penjelasan dengan syarah ulama Ahlus Sunnah wal Jama'ah...",
+        "Menyusun struktur naskah, penanda estimasi waktu, dan teks Arab berharakat lengkap...",
+        "Merapikan gaya penyampaian agar nyaman dibaca langsung di atas mimbar..."
+      ];
+      let idx = 0;
+      if (statusEl) statusEl.textContent = messages[0];
+      clearInterval(loadingInterval);
+      loadingInterval = setInterval(() => {
+        idx = (idx + 1) % messages.length;
+        if (statusEl) statusEl.textContent = messages[idx];
+      }, 2800);
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ============================================================
+       6. PENYUSUNAN NASKAH DAKWAH LENGKAP VIA GEMINI AI
+       ============================================================ */
+    async function generateScript() {
+      const raw = getRawSourceInput();
+      if (!raw.text) {
+        showToast("Mohon isi sumber materi di Langkah 1 terlebih dahulu.", "error");
+        goToStep(1);
+        return;
+      }
+
+      const toggleEl = document.getElementById("toggle-khutbatul-hajah");
+      appState.sertakanPembukaPenutup = toggleEl ? toggleEl.checked : true;
+
+      showLoadingScreen();
+
+      const chosenConcept =
+        appState.sourceTab === "tema" &&
+        !appState.selectedTrendingItem &&
+        appState.conceptsGeneratedForKey === raw.key
+          ? appState.conceptOptions[appState.selectedConceptIndex]
+          : null;
+
+      const conceptBlock = chosenConcept
+        ? `\nKONSEP & JUDUL TERPILIH PENGGUNA (WAJIB JADI POROS UTAMA):\n- Judul: ${chosenConcept.judul}\n- Sudut Pandang: ${chosenConcept.sudutPandang}\n- Fokus Pembahasan: ${chosenConcept.fokusPembahasan}\n- Poros Dalil: ${chosenConcept.porosDalil}\n`
+        : "";
+
+      const trendingBlock = appState.selectedTrendingItem
+        ? `\nREFERENSI MATERI KAJIAN TERBARU TERPILIH:\n- Judul Kajian: ${appState.selectedTrendingItem.judul}\n- Sumber Rujukan: ${appState.selectedTrendingItem.sumberNama || "Manhaj Salaf"} (${appState.selectedTrendingItem.tipeSumber || "Kajian"})\n- Ringkasan Fokus: ${appState.selectedTrendingItem.ringkasan || "-"}\n`
+        : "";
+
+      let materialInstruction = "";
+      if (raw.tab === "tema") {
+        materialInstruction = `SUMBER MATERI (Tema/Judul): ${raw.text}${trendingBlock}`;
+      } else if (raw.tab === "youtube") {
+        materialInstruction = `SUMBER MATERI (Transkrip/Ringkasan Kajian YouTube):\nLink Rujukan: ${raw.ytUrl || "-"}\nIsi Transkrip/Catatan:\n${(raw.transcript || raw.text).slice(0, 9000)}\nCATATAN WAJIB: Verifikasi ulang seluruh hadits dalam transkrip di atas. Buang hadits dhaif/maudhu'/tanpa sanad dan hanya tampilkan dalil Al-Qur'an & hadits shahih/hasan.`;
+      } else {
+        materialInstruction = `SUMBER MATERI (Bedah Ayat / Hadits): ${raw.text}\nJadikan dalil tersebut sebagai inti utama pembahasan dan bedah faedah ilmiahnya merujuk tafsir/syarah ulama salaf.`;
+      }
+
+      let formatRule = "";
+      if (appState.jenisAcara === "Khutbah Jumat") {
+        formatRule = `FORMAT WAJIB KHUTBAH JUMAT:
+- Susun minimal 4 bagian untuk Khutbah Pertama (termasuk pujian kepada Allah, wasiat takwa, dan pembahasan inti berdalil shahih).
+- Pada bagian terakhir Khutbah Pertama, isi "jedaDudukSetelahBagian": true agar aplikasi menampilkan kotak jeda duduk di antara dua khutbah.
+- Susun minimal 2 bagian untuk Khutbah Kedua (wajib memuat pujian kepada Allah, shalawat kepada Nabi shallallahu 'alaihi wa sallam, wasiat takwa, ringkasan amal, serta doa untuk kaum muslimin).
+- Setiap bagian Khutbah Pertama awali penanda waktu dengan "[Khutbah 1 • Menit ...]" dan Khutbah Kedua dengan "[Khutbah 2 • Menit ...]".`;
+      } else if (appState.jenisAcara.includes("Kultum")) {
+        formatRule = `FORMAT WAJIB KULTUM SINGKAT (7–10 MENIT):
+- Panjang naskah terukur padat sekitar 800–1.000 kata.
+- Bagi menjadi 3–4 bagian yang mengalir cepat dan menyentuh (misal: [Menit 0–2: Pembuka], [Menit 2–6: Pembahasan Utama], [Menit 6–8: Penerapan Praktis], [Menit 8–9: Kesimpulan & Penutup]).`;
+      } else {
+        formatRule = `FORMAT WAJIB KAJIAN TEMATIK (30–60 MENIT):
+- Pembahasan mendalam, kaya faedah ilmiah dari ulama salaf, terstruktur menjadi 5–6 bagian/poin besar dengan estimasi waktu total 30–60 menit (misal: [Menit 0–5: Muqaddimah], [Menit 5–15: Poin 1 ...], dst hingga [Menit 40–45: Kesimpulan & Muhasabah]).`;
+      }
+
+      const userPrompt = `Susun naskah dakwah siap baca di atas mimbar berdasarkan ketentuan berikut:
+${materialInstruction}
+${conceptBlock}
+PENGATURAN ACARA:
+- Jenis Acara: ${appState.jenisAcara}
+- Target Audiens: ${appState.audiens}
+- Gaya Penyampaian: ${appState.gaya}
+- Sertakan Khutbatul Hajah & Doa Penutup Sunnah: ${appState.sertakanPembukaPenutup ? "YA" : "TIDAK"}
+
+${formatRule}
+
+Pastikan setiap dalil dalam array "dalil" memiliki teks Arab berharakat lengkap, terjemahan akurat, sumber + nomor + derajat (Shahih/Hasan), dan faedah/syarah ulama salaf.`;
+
+      const payload = {
+        contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION_DAKWAH }] },
+        generationConfig: {
+          temperature: 0.45,
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              judul: { type: "STRING" },
+              estimasiDurasi: { type: "STRING" },
+              ringkasanInti: { type: "STRING" },
+              bagian: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    penandaWaktu: { type: "STRING" },
+                    subjudul: { type: "STRING" },
+                    paragraf: {
+                      type: "ARRAY",
+                      items: { type: "STRING" },
+                    },
+                    dalil: {
+                      type: "ARRAY",
+                      items: {
+                        type: "OBJECT",
+                        properties: {
+                          jenis: { type: "STRING" },
+                          teksArab: { type: "STRING" },
+                          terjemahan: { type: "STRING" },
+                          sumberDanDerajat: { type: "STRING" },
+                          faedahUlama: { type: "STRING" },
+                        },
+                        required: [
+                          "jenis",
+                          "teksArab",
+                          "terjemahan",
+                          "sumberDanDerajat",
+                          "faedahUlama",
+                        ],
+                      },
+                    },
+                    jedaDudukSetelahBagian: { type: "BOOLEAN" },
+                  },
+                  required: ["penandaWaktu", "subjudul", "paragraf", "dalil"],
+                },
+              },
+              catatanVerifikasi: { type: "STRING" },
+              rujukanUlama: {
+                type: "ARRAY",
+                items: { type: "STRING" },
+              },
+            },
+            required: ["judul", "estimasiDurasi", "ringkasanInti", "bagian", "rujukanUlama"],
+          },
+        },
+      };
+
+      try {
+        const rawResp = await callGeminiWithRetry(payload);
+        const parsed = parseJsonSafely(rawResp);
+        if (!parsed || !Array.isArray(parsed.bagian) || parsed.bagian.length === 0) {
+          throw new Error("Struktur naskah yang diterima tidak lengkap.");
+        }
+
+        // Lengkapi metadata naskah agar siap diedit, disimpan, disalin, dan dicetak
+        const manuscript = {
+          judul: parsed.judul || getSourceSummary(),
+          jenisAcara: appState.jenisAcara,
+          audiens: appState.audiens,
+          gaya: appState.gaya,
+          estimasiDurasi: parsed.estimasiDurasi || appState.jenisAcara,
+          ringkasanInti: parsed.ringkasanInti || "",
+          sertakanPembukaPenutup: appState.sertakanPembukaPenutup,
+          khutbatulHajah: deepClone(DEFAULT_KHUTBATUL_HAJAH),
+          doaPenutup: deepClone(DEFAULT_DOA_PENUTUP),
+          bagian: parsed.bagian.map((sec) => ({
+            penandaWaktu: sec.penandaWaktu || "[Bagian Naskah]",
+            subjudul: sec.subjudul || "Pembahasan",
+            paragraf: Array.isArray(sec.paragraf) && sec.paragraf.length > 0 ? sec.paragraf : [""],
+            dalil: Array.isArray(sec.dalil) ? sec.dalil : [],
+            jedaDudukSetelahBagian: Boolean(sec.jedaDudukSetelahBagian),
+          })),
+          catatanVerifikasi: parsed.catatanVerifikasi || "",
+          rujukanUlama: Array.isArray(parsed.rujukanUlama) ? parsed.rujukanUlama : [],
+        };
+
+        // Untuk Khutbah Jumat, pastikan ada minimal satu jeda duduk jika AI lupa menandai
+        if (
+          manuscript.jenisAcara === "Khutbah Jumat" &&
+          !manuscript.bagian.some((b) => b.jedaDudukSetelahBagian) &&
+          manuscript.bagian.length >= 2
+        ) {
+          const splitIdx = Math.max(0, manuscript.bagian.length - 2);
+          manuscript.bagian[splitIdx].jedaDudukSetelahBagian = true;
+        }
+
+        clearInterval(loadingInterval);
+
+        const archiveId = `naskah_${Date.now()}`;
+        appState.currentArchiveId = archiveId;
+        appState.currentManuscript = manuscript;
+        appState.originalManuscriptSnapshot = deepClone(manuscript);
+        appState.currentQA = null;
+        appState.editModeEnabled = true;
+        appState.hasCustomEdits = false;
+
+        saveCurrentToArchive();
+        renderScriptResult();
+        renderQAData();
+        updateEditControlsUI();
+        goToStep(3);
+        showToast("Naskah dakwah siap! Tersimpan otomatis di Arsip Saya.", "success");
+      } catch (err) {
+        clearInterval(loadingInterval);
+        console.error("Gagal menyusun naskah:", err);
+        goToStep(2);
+        showToast("Terjadi kendala saat menyusun naskah. Silakan coba klik lagi.", "error");
+      }
+    }
+
+    /* ============================================================
+       7. RENDER NASKAH (EDITABLE) & SINKRONISASI REAL-TIME
+       ============================================================ */
+    function buildManuscriptHtml(data, isEditable) {
+      const ce = isEditable ? 'contenteditable="true" spellcheck="false"' : "";
+      const ec = isEditable ? "editable-field" : "";
+
+      let html = `
+        <!-- KARTU JUDUL & METADATA NASKAH -->
+        <div class="section-card brutal-box p-5 sm:p-6 space-y-3.5">
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold uppercase">
+            <span class="px-2.5 py-1 rounded bg-brutalInk text-brutalYellow">${escapeHtml(data.jenisAcara)}</span>
+            <span class="px-2.5 py-1 rounded bg-brutalYellow border border-brutalInk text-brutalInk">⏱ <span class="${ec} px-1" ${ce} data-field="estimasiDurasi">${escapeHtml(data.estimasiDurasi)}</span></span>
+            <span class="px-2.5 py-1 rounded bg-brutalSurface border border-brutalInk/30 text-brutalInk">👥 ${escapeHtml(data.audiens)}</span>
+            <span class="px-2.5 py-1 rounded bg-brutalSurface border border-brutalInk/30 text-brutalMuted">🎙 ${escapeHtml(data.gaya)}</span>
+          </div>
+
+          <h1 class="naskah-title font-extrabold text-brutalInk tracking-tight ${ec} px-1 py-0.5" ${ce} data-field="judul">${escapeHtml(data.judul)}</h1>
+
+          ${
+            data.ringkasanInti
+              ? `<p class="naskah-body text-brutalMuted border-l-4 border-brutalYellow pl-3.5 py-0.5 italic ${ec}" ${ce} data-field="ringkasanInti">${escapeHtml(data.ringkasanInti)}</p>`
+              : ""
+          }
+
+          ${
+            data.catatanVerifikasi
+              ? `<div class="rounded-lg bg-brutalCream border-[1.5px] border-brutalInk px-3.5 py-2.5 text-xs sm:text-sm text-brutalInk">
+                  <strong class="text-brutalGreen">✓ Verifikasi Dalil:</strong>
+                  <span class="${ec} px-1" ${ce} data-field="catatanVerifikasi">${escapeHtml(data.catatanVerifikasi)}</span>
+                </div>`
+              : ""
+          }
+        </div>
+      `;
+
+      // KHUTBATUL HAJAH (JIKA TOGGLE AKTIF)
+      if (data.sertakanPembukaPenutup && data.khutbatulHajah) {
+        html += `
+          <div class="khutbatul-box rounded-[10px] bg-brutalCream p-5 sm:p-6 border-[1.5px] border-brutalInk space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-brutalInk text-brutalYellow text-[11px] font-black uppercase">
+                ✦ Khutbatul Hajah (Pembuka Sunnah)
+              </span>
+              <span class="text-[11px] font-bold text-brutalMuted">${escapeHtml(data.khutbatulHajah.sumber || "")}</span>
+            </div>
+            <p class="arabic-text text-brutalInk font-normal ${ec} p-2" ${ce} data-field="khutbatulHajah.arab">${escapeHtml(data.khutbatulHajah.arab)}</p>
+            <p class="naskah-body text-sm text-brutalInk/85 italic ${ec} px-1" ${ce} data-field="khutbatulHajah.latin">${escapeHtml(data.khutbatulHajah.latin)}</p>
+            <p class="naskah-body text-sm text-brutalInk ${ec} px-1" ${ce} data-field="khutbatulHajah.arti"><strong>Artinya:</strong> ${escapeHtml(data.khutbatulHajah.arti)}</p>
+          </div>
+        `;
+      }
+
+      // BAGIAN-BAGIAN NASKAH
+      (data.bagian || []).forEach((sec, sIdx) => {
+        const paragraphsHtml = (sec.paragraf || [])
+          .map((pText, pIdx) => {
+            return `
+              <div class="group relative flex items-start gap-2">
+                <p class="flex-1 naskah-body text-inkPrimary whitespace-pre-line ${ec} px-1.5 py-1" ${ce} data-sec="${sIdx}" data-p="${pIdx}">${escapeHtml(pText)}</p>
+                ${
+                  isEditable && sec.paragraf.length > 1
+                    ? `<button type="button" onclick="removeParagraphFromSection(${sIdx}, ${pIdx})" class="edit-control opacity-70 hover:opacity-100 mt-1.5 w-7 h-7 rounded-md border border-brutalInk bg-red-50 hover:bg-red-100 text-red-600 text-xs font-black flex items-center justify-center shrink-0 cursor-pointer" title="Hapus paragraf ini">✕</button>`
+                    : ""
+                }
+              </div>
+            `;
+          })
+          .join("");
+
+        const dalilHtml = (sec.dalil || [])
+          .map((d, dIdx) => {
+            return `
+              <div class="dalil-box rounded-[10px] bg-brutalSurface border-[1.5px] border-brutalInk p-4 sm:p-5 space-y-3 my-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-brutalYellow border border-brutalInk text-brutalInk text-[11px] font-black uppercase">
+                    📖 ${escapeHtml(d.jenis || "Dalil Syar'i")}
+                  </span>
+                  <span class="text-[11px] font-extrabold text-brutalGreen bg-white border border-brutalGreen/40 px-2.5 py-0.5 rounded ${ec}" ${ce} data-sec="${sIdx}" data-dalil="${dIdx}" data-dfield="sumberDanDerajat">${escapeHtml(d.sumberDanDerajat)}</span>
+                </div>
+
+                <p class="arabic-text text-inkPrimary ${ec} p-2" ${ce} data-sec="${sIdx}" data-dalil="${dIdx}" data-dfield="teksArab">${escapeHtml(d.teksArab)}</p>
+
+                <div class="dalil-terjemahan-box naskah-body text-inkPrimary bg-white rounded-lg p-3 border border-brutalInk/20">
+                  <span class="text-[11px] font-black uppercase tracking-wider text-brutalMuted block mb-1">Terjemahan:</span>
+                  <div class="${ec} px-1" ${ce} data-sec="${sIdx}" data-dalil="${dIdx}" data-dfield="terjemahan">${escapeHtml(d.terjemahan)}</div>
+                </div>
+
+                <div class="dalil-faedah rounded-lg bg-brutalCream border border-brutalInk/25 p-3 text-sm text-inkPrimary">
+                  <span class="text-[11px] font-black uppercase tracking-wider text-brutalInk block mb-1">✦ Faedah / Syarah Ulama Salaf:</span>
+                  <div class="naskah-body ${ec} px-1" ${ce} data-sec="${sIdx}" data-dalil="${dIdx}" data-dfield="faedahUlama">${escapeHtml(d.faedahUlama)}</div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        html += `
+          <section class="section-card brutal-box p-5 sm:p-6 space-y-4">
+            <div class="space-y-1.5 pb-3 border-b border-brutalInk/15">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-brutalYellow border border-brutalInk text-brutalInk text-[11px] font-black ${ec}" ${ce} data-sec="${sIdx}" data-sfield="penandaWaktu">${escapeHtml(sec.penandaWaktu)}</span>
+              <h2 class="naskah-heading font-extrabold text-brutalInk ${ec} px-1 py-0.5" ${ce} data-sec="${sIdx}" data-sfield="subjudul">${escapeHtml(sec.subjudul)}</h2>
+            </div>
+
+            <div class="space-y-2">
+              ${paragraphsHtml}
+            </div>
+
+            ${
+              isEditable
+                ? `<div class="edit-control pt-1">
+                    <button type="button" onclick="addParagraphToSection(${sIdx})" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brutalSurface hover:bg-brutalYellow border-[1.5px] border-brutalInk text-brutalInk text-xs font-extrabold transition cursor-pointer">
+                      <span>+ Tambah Paragraf</span>
+                    </button>
+                  </div>`
+                : ""
+            }
+
+            ${dalilHtml}
+          </section>
+        `;
+
+        // JEDA DUDUK DI ANTARA DUA KHUTBAH (KHUSUS KHUTBAH JUMAT)
+        if (sec.jedaDudukSetelahBagian) {
+          html += `
+            <div class="jeda-box rounded-[10px] bg-brutalYellow border-[1.5px] border-dashed border-brutalInk px-5 py-4 text-center space-y-1">
+              <p class="font-display-brutal text-base font-black uppercase tracking-wider text-brutalInk">⏸ JEDA KHUTBAH JUMAT</p>
+              <p class="text-xs sm:text-sm font-bold text-brutalInk">
+                Khatib duduk sejenak di antara dua khutbah sambil beristighfar / berdoa singkat, lalu berdiri kembali untuk Khutbah Kedua.
+              </p>
+            </div>
+          `;
+        }
+      });
+
+      // DOA PENUTUP SUNNAH (JIKA TOGGLE AKTIF)
+      if (data.sertakanPembukaPenutup && data.doaPenutup) {
+        html += `
+          <div class="doa-box rounded-[10px] bg-brutalCream p-5 sm:p-6 border-[1.5px] border-brutalInk space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-brutalInk text-brutalYellow text-[11px] font-black uppercase">
+                🤲 Doa Penutup Sunnah
+              </span>
+              <span class="text-[11px] font-bold text-brutalMuted">${escapeHtml(data.doaPenutup.sumber || "")}</span>
+            </div>
+            <p class="arabic-text text-brutalInk font-normal ${ec} p-2" ${ce} data-field="doaPenutup.arab">${escapeHtml(data.doaPenutup.arab)}</p>
+            <p class="naskah-body text-sm text-brutalInk/85 italic ${ec} px-1" ${ce} data-field="doaPenutup.latin">${escapeHtml(data.doaPenutup.latin)}</p>
+            <p class="naskah-body text-sm text-brutalInk ${ec} px-1" ${ce} data-field="doaPenutup.arti"><strong>Artinya:</strong> ${escapeHtml(data.doaPenutup.arti)}</p>
+          </div>
+        `;
+      }
+
+      // DAFTAR RUJUKAN ULAMA SALAF
+      if (Array.isArray(data.rujukanUlama) && data.rujukanUlama.length > 0) {
+        html += `
+          <div class="section-card brutal-box p-5 space-y-2.5">
+            <h3 class="font-display-brutal text-lg font-black uppercase text-brutalInk">📚 REFERENSI ULAMA AHLUS SUNNAH</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-inkPrimary">
+              ${data.rujukanUlama
+                .map(
+                  (ref, rIdx) =>
+                    `<li class="${ec} px-1" ${ce} data-ref="${rIdx}">${escapeHtml(ref)}</li>`
+                )
+                .join("")}
+            </ul>
+          </div>
+        `;
+      }
+
+      return html;
+    }
+
+    function renderScriptResult() {
+      const container = document.getElementById("script-output-container");
+      if (!container || !appState.currentManuscript) return;
+
+      container.innerHTML = buildManuscriptHtml(
+        appState.currentManuscript,
+        appState.editModeEnabled
+      );
+    }
+
+    // Membaca semua perubahan dari elemen contenteditable di DOM ke appState.currentManuscript & appState.currentQA
+    function flushDomEditsToState(silent = false) {
+      if (!appState.currentManuscript) return;
+      const ms = appState.currentManuscript;
+      let changed = false;
+
+      const scriptContainer = document.getElementById("script-output-container");
+      if (scriptContainer) {
+        scriptContainer.querySelectorAll(".editable-field").forEach((el) => {
+          const val = el.innerText.replace(/^Artinya:\s*/i, "").trim();
+
+          const field = el.getAttribute("data-field");
+          if (field) {
+            if (field.includes(".")) {
+              const [objKey, subKey] = field.split(".");
+              if (ms[objKey] && ms[objKey][subKey] !== val) {
+                ms[objKey][subKey] = val;
+                changed = true;
+              }
+            } else if (ms[field] !== val) {
+              ms[field] = val;
+              changed = true;
+            }
+            return;
+          }
+
+          const refIdx = el.getAttribute("data-ref");
+          if (refIdx !== null) {
+            const idx = Number(refIdx);
+            if (ms.rujukanUlama && ms.rujukanUlama[idx] !== val) {
+              ms.rujukanUlama[idx] = val;
+              changed = true;
+            }
+            return;
+          }
+
+          const secIdxAttr = el.getAttribute("data-sec");
+          if (secIdxAttr !== null) {
+            const sIdx = Number(secIdxAttr);
+            const sec = ms.bagian?.[sIdx];
+            if (!sec) return;
+
+            const sField = el.getAttribute("data-sfield");
+            if (sField && sec[sField] !== val) {
+              sec[sField] = val;
+              changed = true;
+              return;
+            }
+
+            const pIdxAttr = el.getAttribute("data-p");
+            if (pIdxAttr !== null) {
+              const pIdx = Number(pIdxAttr);
+              if (sec.paragraf && sec.paragraf[pIdx] !== val) {
+                sec.paragraf[pIdx] = val;
+                changed = true;
+              }
+              return;
+            }
+
+            const dIdxAttr = el.getAttribute("data-dalil");
+            const dField = el.getAttribute("data-dfield");
+            if (dIdxAttr !== null && dField) {
+              const dIdx = Number(dIdxAttr);
+              if (sec.dalil?.[dIdx] && sec.dalil[dIdx][dField] !== val) {
+                sec.dalil[dIdx][dField] = val;
+                changed = true;
+              }
+            }
+          }
+        });
+      }
+
+      // Sinkronisasi juga untuk hasil Q&A jika ada
+      const qaContainer = document.getElementById("qa-section-wrapper");
+      if (qaContainer && Array.isArray(appState.currentQA)) {
+        qaContainer.querySelectorAll(".editable-field[data-qa]").forEach((el) => {
+          const qIdx = Number(el.getAttribute("data-qa"));
+          const qField = el.getAttribute("data-qfield");
+          const val = el.innerText.trim();
+          if (appState.currentQA[qIdx] && qField && appState.currentQA[qIdx][qField] !== val) {
+            appState.currentQA[qIdx][qField] = val;
+            changed = true;
+          }
+        });
+      }
+
+      if (changed) {
+        appState.hasCustomEdits = true;
+        saveCurrentToArchive();
+        if (!silent) updateEditControlsUI();
+      }
+    }
+
+    function addParagraphToSection(secIdx) {
+      flushDomEditsToState(true);
+      const sec = appState.currentManuscript?.bagian?.[secIdx];
+      if (!sec) return;
+      sec.paragraf.push("Tuliskan tambahan penjelasan atau nasihat Anda di sini...");
+      appState.hasCustomEdits = true;
+      saveCurrentToArchive();
+      renderScriptResult();
+      updateEditControlsUI();
+      showToast("Paragraf baru ditambahkan.", "success");
+    }
+
+    function removeParagraphFromSection(secIdx, pIdx) {
+      flushDomEditsToState(true);
+      const sec = appState.currentManuscript?.bagian?.[secIdx];
+      if (!sec || sec.paragraf.length <= 1) return;
+      sec.paragraf.splice(pIdx, 1);
+      appState.hasCustomEdits = true;
+      saveCurrentToArchive();
+      renderScriptResult();
+      updateEditControlsUI();
+      showToast("Paragraf dihapus.", "info");
+    }
+
+    function toggleEditMode() {
+      flushDomEditsToState(true);
+      appState.editModeEnabled = !appState.editModeEnabled;
+      renderScriptResult();
+      renderQAData();
+      updateEditControlsUI();
+      showToast(
+        appState.editModeEnabled
+          ? "Mode Edit diaktifkan. Ketuk teks mana saja untuk menyunting."
+          : "Naskah dikunci agar nyaman digulir saat membaca.",
+        "info"
+      );
+    }
+
+    function updateEditControlsUI() {
+      const btnToggle = document.getElementById("btn-toggle-edit-mode");
+      const hint = document.getElementById("edit-mode-hint");
+      const btnReset = document.getElementById("btn-reset-edits");
+      const syncStatus = document.getElementById("edit-sync-status");
+
+      if (btnToggle) {
+        btnToggle.textContent = appState.editModeEnabled ? "Kunci Naskah" : "Aktifkan Edit";
+      }
+      if (hint) {
+        hint.innerHTML = appState.editModeEnabled
+          ? "<strong>Mode Edit Aktif:</strong> Ketuk teks mana saja di bawah untuk menyunting. Otomatis sinkron ke Mimbar, Cetak &amp; Salin."
+          : "<strong>Naskah Terkunci:</strong> Aman digulir tanpa sengaja mengubah teks. Klik <em>Aktifkan Edit</em> jika ingin menyunting.";
+      }
+      if (btnReset) {
+        const canReset = appState.hasCustomEdits && Boolean(appState.originalManuscriptSnapshot);
+        btnReset.classList.toggle("hidden", !canReset);
+      }
+      if (syncStatus) {
+        syncStatus.textContent = appState.hasCustomEdits
+          ? "Perubahan Anda tersimpan & tersinkronisasi otomatis"
+          : "Naskah dapat diedit langsung & tersinkronisasi otomatis";
+      }
+    }
+
+    function confirmResetEdits() {
+      if (!appState.originalManuscriptSnapshot) return;
+      openCustomModal(
+        "Kembalikan ke Naskah Awal AI?",
+        "Semua suntingan manual Anda pada naskah ini akan dikembalikan ke versi awal yang disusun AI.",
+        "Ya, Kembalikan",
+        () => {
+          appState.currentManuscript = deepClone(appState.originalManuscriptSnapshot);
+          appState.hasCustomEdits = false;
+          saveCurrentToArchive();
+          renderScriptResult();
+          updateEditControlsUI();
+          showToast("Naskah dikembalikan ke versi awal AI.", "success");
+        }
+      );
+    }
+
+    function startNewScript() {
+      flushDomEditsToState(true);
+      goToStep(1);
+    }
+
+    /* ============================================================
+       8. PREDIKSI TANYA JAWAB JAMAAH (Q&A PREP)
+       ============================================================ */
+    async function generateQA() {
+      if (!appState.currentManuscript || appState.isGeneratingQA) return;
+      flushDomEditsToState(true);
+
+      appState.isGeneratingQA = true;
+      const btn = document.getElementById("btn-qa-prep");
+      const wrapper = document.getElementById("qa-section-wrapper");
+
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add("opacity-70");
+      }
+
+      if (wrapper) {
+        wrapper.classList.remove("hidden");
+        wrapper.innerHTML = `
+          <div class="brutal-box p-5 text-center space-y-1.5 shimmer-card bg-brutalCream">
+            <p class="text-sm font-black uppercase text-brutalInk">⏳ Menyiapkan Prediksi Tanya Jawab Jamaah...</p>
+            <p class="text-xs text-brutalMuted">Menyusun jawaban singkat berdalil Al-Qur'an &amp; Hadits Shahih/Hasan.</p>
+          </div>
+        `;
+        wrapper.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      const ms = appState.currentManuscript;
+      const qaPrompt = `Berdasarkan naskah dakwah berjudul "${ms.judul}" (${ms.jenisAcara}) untuk audiens "${ms.audiens}" dengan ringkasan "${ms.ringkasanInti}", buatkan 4 pertanyaan yang paling sering dan realistis ditanyakan oleh jamaah seusai acara.
+Untuk setiap pertanyaan, berikan:
+1. pertanyaan: Kalimat pertanyaan khas jamaah sehari-hari.
+2. jawabanSingkat: Jawaban yang jelas, bijaksana, sesuai Manhaj Salafus Shalih, dan mudah disampaikan ulang oleh pendakwah.
+3. dalilPendukung: Satu ayat Al-Qur'an atau Hadits berderajat Shahih/Hasan lengkap dengan kitab & nomor haditsnya (DILARANG hadits dhaif/maudhu').`;
+
+      const payload = {
+        contents: [{ role: "user", parts: [{ text: qaPrompt }] }],
+        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION_DAKWAH }] },
+        generationConfig: {
+          temperature: 0.5,
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              daftarQA: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    pertanyaan: { type: "STRING" },
+                    jawabanSingkat: { type: "STRING" },
+                    dalilPendukung: { type: "STRING" },
+                  },
+                  required: ["pertanyaan", "jawabanSingkat", "dalilPendukung"],
+                },
+              },
+            },
+            required: ["daftarQA"],
+          },
+        },
+      };
+
+      try {
+        const rawResp = await callGeminiWithRetry(payload);
+        const parsed = parseJsonSafely(rawResp);
+        const list = Array.isArray(parsed?.daftarQA) ? parsed.daftarQA : [];
+        if (list.length === 0) {
+          throw new Error("Daftar Q&A kosong.");
+        }
+
+        appState.currentQA = list;
+        saveCurrentToArchive();
+        renderQAData();
+        showToast("Prediksi Tanya Jawab Jamaah siap!", "success");
+      } catch (err) {
+        console.error("Gagal menyusun Q&A:", err);
+        if (wrapper && !appState.currentQA) {
+          wrapper.classList.add("hidden");
+        }
+        showToast("Gagal menyusun Prediksi Tanya Jawab. Silakan coba lagi.", "error");
+      } finally {
+        appState.isGeneratingQA = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove("opacity-70");
+        }
+      }
+    }
+
+    function buildQAHtml(qaList, isEditable) {
+      if (!Array.isArray(qaList) || qaList.length === 0) return "";
+      const ce = isEditable ? 'contenteditable="true" spellcheck="false"' : "";
+      const ec = isEditable ? "editable-field" : "";
+
+      return `
+        <div class="qa-card brutal-box p-5 sm:p-6 space-y-4">
+          <div class="pb-3 border-b border-brutalInk/15">
+            <span class="inline-block px-2.5 py-0.5 rounded bg-brutalYellow border border-brutalInk text-brutalInk text-[11px] font-black uppercase mb-1">
+              💬 Bekal Sesi Diskusi (Q&amp;A Prep)
+            </span>
+            <h2 class="naskah-heading font-extrabold text-brutalInk">
+              Prediksi Tanya Jawab Jamaah
+            </h2>
+          </div>
+
+          <div class="space-y-3.5">
+            ${qaList
+              .map(
+                (item, idx) => `
+                <div class="rounded-lg bg-brutalSurface border-[1.5px] border-brutalInk p-4 space-y-2">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded bg-brutalInk text-brutalYellow text-xs font-black flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                    <h3 class="naskah-body font-extrabold text-brutalInk ${ec} px-1" ${ce} data-qa="${idx}" data-qfield="pertanyaan">${escapeHtml(item.pertanyaan)}</h3>
+                  </div>
+                  <p class="naskah-body text-inkPrimary pl-0 sm:pl-8 ${ec} px-1" ${ce} data-qa="${idx}" data-qfield="jawabanSingkat">${escapeHtml(item.jawabanSingkat)}</p>
+                  <div class="sm:ml-8 rounded-md bg-brutalCream border border-brutalInk/25 px-3 py-2 text-xs sm:text-sm text-brutalGreen font-bold">
+                    📖 <strong>Dalil:</strong> <span class="${ec} px-1 font-normal text-inkPrimary" ${ce} data-qa="${idx}" data-qfield="dalilPendukung">${escapeHtml(item.dalilPendukung)}</span>
+                  </div>
+                </div>
+              `
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQAData() {
+      const wrapper = document.getElementById("qa-section-wrapper");
+      if (!wrapper) return;
+      if (!Array.isArray(appState.currentQA) || appState.currentQA.length === 0) {
+        wrapper.innerHTML = "";
+        wrapper.classList.add("hidden");
+        return;
+      }
+      wrapper.innerHTML = buildQAHtml(appState.currentQA, appState.editModeEnabled);
+      wrapper.classList.remove("hidden");
+    }
+
+    /* ============================================================
+       9. MODE BACA MIMBAR, SALIN TEKS & CETAK / SIMPAN PDF
+       ============================================================ */
+    function openMimbarMode() {
+      if (!appState.currentManuscript) return;
+      flushDomEditsToState(true);
+
+      const overlay = document.getElementById("mimbar-overlay");
+      const target = document.getElementById("mimbar-content-target");
+      const scrollBox = document.getElementById("mimbar-scroll-container");
+
+      if (target) {
+        let cleanHtml = buildManuscriptHtml(appState.currentManuscript, false);
+        if (Array.isArray(appState.currentQA) && appState.currentQA.length > 0) {
+          cleanHtml += buildQAHtml(appState.currentQA, false);
+        }
+        target.innerHTML = cleanHtml;
+      }
+
+      if (overlay) overlay.classList.remove("hidden");
+      document.body.classList.add("mimbar-active");
+      if (scrollBox) scrollBox.scrollTop = 0;
+      updateMimbarProgress();
+    }
+
+    function closeMimbarMode() {
+      const overlay = document.getElementById("mimbar-overlay");
+      if (overlay) overlay.classList.add("hidden");
+      document.body.classList.remove("mimbar-active");
+    }
+
+    function adjustMimbarFont(delta) {
+      appState.mimbarScale = Math.min(1.8, Math.max(0.76, +(appState.mimbarScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--mimbar-scale", appState.mimbarScale);
+      const indicator = document.getElementById("mimbar-font-indicator");
+      if (indicator) {
+        indicator.textContent = `${Math.round(appState.mimbarScale * 100)}%`;
+      }
+    }
+
+    function toggleMimbarTheme() {
+      appState.mimbarDark = !appState.mimbarDark;
+      const overlay = document.getElementById("mimbar-overlay");
+      const icon = document.getElementById("mimbar-theme-icon");
+      const label = document.getElementById("mimbar-theme-label");
+
+      if (overlay) overlay.classList.toggle("mimbar-dark", appState.mimbarDark);
+      if (icon) icon.textContent = appState.mimbarDark ? "☀️" : "🌙";
+      if (label) label.textContent = appState.mimbarDark ? "Mode Terang" : "Mode Gelap";
+    }
+
+    function updateMimbarProgress() {
+      const scrollBox = document.getElementById("mimbar-scroll-container");
+      const bar = document.getElementById("mimbar-progress-bar");
+      if (!scrollBox || !bar) return;
+      const maxScroll = scrollBox.scrollHeight - scrollBox.clientHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollBox.scrollTop / maxScroll) * 100)) : 100;
+      bar.style.width = `${pct}%`;
+    }
+
+    function buildPlainTextManuscript() {
+      const ms = appState.currentManuscript;
+      if (!ms) return "";
+
+      const lines = [];
+      lines.push("========================================");
+      lines.push(ms.judul.toUpperCase());
+      lines.push(`Jenis Acara: ${ms.jenisAcara} | Durasi: ${ms.estimasiDurasi}`);
+      lines.push(`Audiens: ${ms.audiens} | Gaya: ${ms.gaya}`);
+      lines.push("Disusun dengan Asisten Dakwah — by : hype creative studio");
+      lines.push("========================================\n");
+
+      if (ms.ringkasanInti) {
+        lines.push(`Ringkasan Inti: ${ms.ringkasanInti}\n`);
+      }
+
+      if (ms.sertakanPembukaPenutup && ms.khutbatulHajah) {
+        lines.push("--- KHUTBATUL HAJAH (PEMBUKA SUNNAH) ---");
+        lines.push(ms.khutbatulHajah.arab);
+        lines.push(ms.khutbatulHajah.latin);
+        lines.push(`Artinya: ${ms.khutbatulHajah.arti}`);
+        lines.push(`(${ms.khutbatulHajah.sumber})\n`);
+      }
+
+      (ms.bagian || []).forEach((sec) => {
+        lines.push(`${sec.penandaWaktu}`);
+        lines.push(`# ${sec.subjudul}\n`);
+        (sec.paragraf || []).forEach((p) => {
+          lines.push(p + "\n");
+        });
+        (sec.dalil || []).forEach((d) => {
+          lines.push(`[${d.jenis || "Dalil"} — ${d.sumberDanDerajat}]`);
+          lines.push(d.teksArab);
+          lines.push(`Terjemahan: ${d.terjemahan}`);
+          lines.push(`Faedah Ulama Salaf: ${d.faedahUlama}\n`);
+        });
+        if (sec.jedaDudukSetelahBagian) {
+          lines.push("--- [JEDA DUDUK DI ANTARA DUA KHUTBAH] ---\n");
+        }
+      });
+
+      if (ms.sertakanPembukaPenutup && ms.doaPenutup) {
+        lines.push("--- DOA PENUTUP SUNNAH ---");
+        lines.push(ms.doaPenutup.arab);
+        lines.push(ms.doaPenutup.latin);
+        lines.push(`Artinya: ${ms.doaPenutup.arti}`);
+        lines.push(`(${ms.doaPenutup.sumber})\n`);
+      }
+
+      if (Array.isArray(ms.rujukanUlama) && ms.rujukanUlama.length > 0) {
+        lines.push("--- REFERENSI ULAMA AHLUS SUNNAH ---");
+        ms.rujukanUlama.forEach((r, i) => lines.push(`${i + 1}. ${r}`));
+        lines.push("");
+      }
+
+      if (Array.isArray(appState.currentQA) && appState.currentQA.length > 0) {
+        lines.push("--- PREDIKSI TANYA JAWAB JAMAAH (Q&A PREP) ---");
+        appState.currentQA.forEach((q, i) => {
+          lines.push(`${i + 1}. Tanya: ${q.pertanyaan}`);
+          lines.push(`   Jawab: ${q.jawabanSingkat}`);
+          lines.push(`   Dalil: ${q.dalilPendukung}\n`);
+        });
+      }
+
+      return lines.join("\n").trim();
+    }
+
+    function copyScriptToClipboard() {
+      if (!appState.currentManuscript) return;
+      flushDomEditsToState(true);
+      const plainText = buildPlainTextManuscript();
+
+      // Gunakan document.execCommand('copy') agar kompatibel penuh di dalam iFrame
+      const tempArea = document.createElement("textarea");
+      tempArea.value = plainText;
+      tempArea.setAttribute("readonly", "");
+      tempArea.style.position = "fixed";
+      tempArea.style.left = "-9999px";
+      tempArea.style.top = "0";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      tempArea.setSelectionRange(0, tempArea.value.length);
+
+      try {
+        const ok = document.execCommand("copy");
+        if (ok) {
+          showToast("Seluruh naskah (beserta suntingan terbaru) berhasil disalin!", "success");
+        } else {
+          showToast("Gagal menyalin otomatis. Silakan blok teks secara manual.", "error");
+        }
+      } catch (err) {
+        console.error("Clipboard error:", err);
+        showToast("Gagal menyalin teks ke clipboard.", "error");
+      } finally {
+        document.body.removeChild(tempArea);
+      }
+    }
+
+    function printManuscript() {
+      if (!appState.currentManuscript) return;
+      flushDomEditsToState(true);
+      window.print();
+    }
+
+    function shareAppLink() {
+      const shareText =
+        "Assalamu'alaikum, silakan gunakan aplikasi Asisten Dakwah (by : hype creative studio) untuk membantu menyusun naskah khutbah, kultum, dan kajian bermanhaj Salaf dengan mudah. Semoga menjadi amal jariyah bagi kita semua.";
+      const shareUrl = window.location.href;
+
+      if (navigator.share && /^https?:/i.test(shareUrl)) {
+        navigator
+          .share({
+            title: "Asisten Dakwah — by : hype creative studio",
+            text: shareText,
+            url: shareUrl,
+          })
+          .catch(() => {});
+        return;
+      }
+
+      // Fallback menyalin pesan ajakan berbagi via document.execCommand('copy')
+      const tempArea = document.createElement("textarea");
+      tempArea.value = /^https?:/i.test(shareUrl) ? `${shareText}\n${shareUrl}` : shareText;
+      tempArea.setAttribute("readonly", "");
+      tempArea.style.position = "fixed";
+      tempArea.style.left = "-9999px";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Teks ajakan berbagi aplikasi berhasil disalin! Silakan bagikan ke WhatsApp.", "success");
+      } catch (_) {
+        showToast("Silakan bagikan tautan halaman ini kepada rekan pendakwah.", "info");
+      } finally {
+        document.body.removeChild(tempArea);
+      }
+    }
+
+    /* ============================================================
+       10. ARSIP MATERI SAYA (LOCALSTORAGE — OTOMATIS TERSIMPAN)
+       ============================================================ */
+    function loadArchive() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        console.error("Gagal membaca arsip localStorage:", err);
+        return [];
+      }
+    }
+
+    function saveArchiveArray(arr) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+        updateArchiveBadge();
+      } catch (err) {
+        console.error("Gagal menyimpan ke localStorage:", err);
+      }
+    }
+
+    function saveCurrentToArchive() {
+      if (!appState.currentManuscript || !appState.currentArchiveId) return;
+      const list = loadArchive();
+      const nowIso = new Date().toISOString();
+
+      const record = {
+        id: appState.currentArchiveId,
+        savedAt: nowIso,
+        manuscript: deepClone(appState.currentManuscript),
+        originalSnapshot: appState.originalManuscriptSnapshot
+          ? deepClone(appState.originalManuscriptSnapshot)
+          : deepClone(appState.currentManuscript),
+        hasCustomEdits: Boolean(appState.hasCustomEdits),
+        qa: appState.currentQA ? deepClone(appState.currentQA) : null,
+      };
+
+      const existingIdx = list.findIndex((item) => item.id === record.id);
+      if (existingIdx !== -1) {
+        list[existingIdx] = record;
+      } else {
+        list.unshift(record);
+      }
+
+      saveArchiveArray(list);
+    }
+
+    function updateArchiveBadge() {
+      const count = loadArchive().length;
+      const badge = document.getElementById("archive-count-badge");
+      if (badge) {
+        badge.textContent = String(count);
+      }
+      const bannerTxt = document.getElementById("banner-archive-text");
+      if (bannerTxt) {
+        bannerTxt.textContent = `${count} Naskah di Arsip`;
+      }
+    }
+
+    function openArchiveDrawer() {
+      renderArchiveList();
+      const backdrop = document.getElementById("archive-backdrop");
+      const drawer = document.getElementById("archive-drawer");
+      if (backdrop) backdrop.classList.remove("hidden");
+      if (drawer) drawer.classList.remove("translate-x-full");
+    }
+
+    function closeArchiveDrawer() {
+      const backdrop = document.getElementById("archive-backdrop");
+      const drawer = document.getElementById("archive-drawer");
+      if (backdrop) backdrop.classList.add("hidden");
+      if (drawer) drawer.classList.add("translate-x-full");
+    }
+
+    function formatTanggalIndonesia(isoStr) {
+      try {
+        const d = new Date(isoStr);
+        return d.toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function renderArchiveList() {
+      const container = document.getElementById("archive-list-container");
+      const searchVal = (document.getElementById("archive-search-input")?.value || "")
+        .trim()
+        .toLowerCase();
+      if (!container) return;
+
+      const list = loadArchive().filter((item) => {
+        if (!searchVal) return true;
+        const ms = item.manuscript || {};
+        const haystack = `${ms.judul || ""} ${ms.jenisAcara || ""} ${ms.audiens || ""} ${ms.ringkasanInti || ""}`.toLowerCase();
+        return haystack.includes(searchVal);
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4 space-y-2">
+            <div class="text-3xl" aria-hidden="true">📂</div>
+            <p class="text-sm font-extrabold text-brutalInk">Belum ada materi tersimpan</p>
+            <p class="text-xs text-brutalMuted">Setiap naskah yang Anda susun akan otomatis tersimpan di sini tanpa perlu login.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list
+        .map((item) => {
+          const ms = item.manuscript || {};
+          const isActive = item.id === appState.currentArchiveId;
+          return `
+            <div class="rounded-[10px] bg-white border-[1.5px] border-brutalInk ${isActive ? "shadow-brutalSm bg-brutalCream" : ""} p-3.5 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <span class="inline-block px-2 py-0.5 rounded bg-brutalYellow border border-brutalInk text-brutalInk text-[10px] font-black uppercase">
+                  ${escapeHtml(ms.jenisAcara || "Dakwah")}
+                </span>
+                <span class="text-[11px] font-bold text-brutalMuted">${escapeHtml(formatTanggalIndonesia(item.savedAt))}</span>
+              </div>
+
+              <h3 class="text-sm font-extrabold text-brutalInk leading-snug">
+                ${escapeHtml(ms.judul || "Tanpa Judul")}
+              </h3>
+
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-brutalMuted">
+                <span>👥 ${escapeHtml(ms.audiens || "-")}</span>
+                ${item.qa && item.qa.length ? `<span class="px-1.5 py-0.5 rounded bg-brutalCream border border-brutalInk/30 text-brutalInk">+ Q&amp;A</span>` : ""}
+                ${item.hasCustomEdits ? `<span class="px-1.5 py-0.5 rounded bg-white border border-brutalGreen text-brutalGreen">✏️ Diedit</span>` : ""}
+              </div>
+
+              <div class="pt-2 border-t border-brutalInk/15 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onclick="openArchivedItem('${escapeHtml(item.id)}')"
+                  class="flex-1 px-3 py-2 rounded-lg bg-brutalInk hover:opacity-90 text-brutalYellow text-xs font-black uppercase transition cursor-pointer"
+                >
+                  Buka Naskah
+                </button>
+                <button
+                  type="button"
+                  onclick="confirmDeleteArchive('${escapeHtml(item.id)}')"
+                  class="px-3 py-2 rounded-lg border-[1.5px] border-brutalInk bg-white hover:bg-red-50 text-red-600 text-xs font-extrabold uppercase transition cursor-pointer"
+                  title="Hapus dari arsip"
+                >
+                  Hapus
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openArchivedItem(id) {
+      const list = loadArchive();
+      const found = list.find((item) => item.id === id);
+      if (!found || !found.manuscript) {
+        showToast("Arsip tidak ditemukan.", "error");
+        return;
+      }
+
+      appState.currentArchiveId = found.id;
+      appState.currentManuscript = deepClone(found.manuscript);
+      appState.originalManuscriptSnapshot = found.originalSnapshot
+        ? deepClone(found.originalSnapshot)
+        : deepClone(found.manuscript);
+      appState.hasCustomEdits = Boolean(found.hasCustomEdits);
+      appState.currentQA = found.qa ? deepClone(found.qa) : null;
+      appState.editModeEnabled = true;
+
+      renderScriptResult();
+      renderQAData();
+      updateEditControlsUI();
+      closeArchiveDrawer();
+      goToStep(3);
+      showToast("Naskah dari arsip berhasil dibuka!", "success");
+    }
+
+    function confirmDeleteArchive(id) {
+      openCustomModal(
+        "Hapus Materi dari Arsip?",
+        "Naskah ini akan dihapus permanen dari penyimpanan browser perangkat Anda.",
+        "Ya, Hapus",
+        () => {
+          const updated = loadArchive().filter((item) => item.id !== id);
+          saveArchiveArray(updated);
+          if (appState.currentArchiveId === id) {
+            appState.currentArchiveId = null;
+          }
+          renderArchiveList();
+          showToast("Materi dihapus dari arsip.", "info");
+        }
+      );
+    }
+
+    /* ============================================================
+       11. MODAL KONFIRMASI KUSTOM & TOAST NOTIFIKASI
+       ============================================================ */
+    function openCustomModal(title, message, confirmLabel, onConfirm) {
+      const backdrop = document.getElementById("custom-modal-backdrop");
+      const titleEl = document.getElementById("modal-title");
+      const msgEl = document.getElementById("modal-message");
+      const btn = document.getElementById("modal-confirm-btn");
+
+      if (titleEl) titleEl.textContent = title;
+      if (msgEl) msgEl.textContent = message;
+      if (btn) {
+        btn.textContent = confirmLabel || "Ya, Lanjutkan";
+        btn.onclick = () => {
+          closeCustomModal();
+          if (typeof onConfirm === "function") onConfirm();
+        };
+      }
+      if (backdrop) {
+        backdrop.classList.remove("hidden");
+        backdrop.classList.add("flex");
+      }
+    }
+
+    function closeCustomModal() {
+      const backdrop = document.getElementById("custom-modal-backdrop");
+      if (backdrop) {
+        backdrop.classList.add("hidden");
+        backdrop.classList.remove("flex");
+      }
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const box = document.getElementById("toast-box");
+      const icon = document.getElementById("toast-icon");
+      const msgEl = document.getElementById("toast-message");
+      if (!container || !box || !msgEl) return;
+
+      msgEl.textContent = message;
+      if (type === "error") {
+        box.className =
+          "bg-red-600 text-white px-4 py-3 rounded-lg shadow-brutal border-[1.5px] border-brutalInk flex items-center gap-3 text-xs sm:text-sm font-bold";
+        if (icon) icon.textContent = "⚠️";
+      } else if (type === "info") {
+        box.className =
+          "bg-white text-brutalInk px-4 py-3 rounded-lg shadow-brutal border-[1.5px] border-brutalInk flex items-center gap-3 text-xs sm:text-sm font-bold";
+        if (icon) icon.textContent = "ℹ️";
+      } else {
+        box.className =
+          "bg-brutalInk text-white px-4 py-3 rounded-lg shadow-brutalYellow border-[1.5px] border-brutalYellow flex items-center gap-3 text-xs sm:text-sm font-bold";
+        if (icon) icon.textContent = "✓";
+      }
+
+      container.classList.remove("opacity-0", "translate-y-4");
+      container.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        container.classList.add("opacity-0", "translate-y-4");
+        container.classList.remove("opacity-100", "translate-y-0");
+      }, 3400);
+    }
+
+    /* ============================================================
+       12. LISTENER EDIT LANGSUNG & INISIALISASI HALAMAN
+       ============================================================ */
+    function bindInlineEditAutoSync() {
+      const printArea = document.getElementById("print-area");
+      if (!printArea) return;
+
+      printArea.addEventListener("input", (e) => {
+        if (!e.target || !e.target.classList || !e.target.classList.contains("editable-field")) return;
+        clearTimeout(editSyncDebounce);
+        editSyncDebounce = setTimeout(() => {
+          flushDomEditsToState(false);
+        }, 450);
+      });
+
+      printArea.addEventListener(
+        "blur",
+        (e) => {
+          if (!e.target || !e.target.classList || !e.target.classList.contains("editable-field")) return;
+          clearTimeout(editSyncDebounce);
+          flushDomEditsToState(false);
+        },
+        true
+      );
+    }
+
+    // Tutup Mode Mimbar dengan tombol Escape pada keyboard
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const overlay = document.getElementById("mimbar-overlay");
+        if (overlay && !overlay.classList.contains("hidden")) {
+          closeMimbarMode();
+        }
+        closeCustomModal();
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateArchiveBadge();
+      switchSourceTab("tema");
+      bindInlineEditAutoSync();
+      fetchLatestSunnahRecommendations(false);
+    });
+  </script>
+</body>
+</html>
