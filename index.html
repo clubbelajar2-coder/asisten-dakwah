@@ -1813,9 +1813,53 @@ Kembalikan tepat 3 item dalam JSON valid sesuai skema.`;
         },
       };
 
-      try {
-        const { text, sources } = await callGeminiGroundedWithRetry(payload);
-        const parsed = parseJsonSafely(text);
+try {
+        let parsed = null;
+        let sources = [];
+
+        try {
+          const grounded = await callGeminiGroundedWithRetry(payload);
+          parsed = parseJsonSafely(grounded.text);
+          sources = grounded.sources || [];
+        } catch (searchErr) {
+          // Fallback otomatis jika Google Search Grounding tidak aktif di Free Tier
+          const fallbackPayload = {
+            contents: [{
+              role: "user",
+              parts: [{
+                text: `Berikan 3 rekomendasi materi kajian Islam bermanhaj Salafus Shalih yang sangat relevan untuk dijadikan khutbah Jumat, kultum, atau kajian tematik (mengacu pada gaya bahasan ${currentFocus}).${riwayatHindari}`
+              }]
+            }],
+            systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION_DAKWAH }] },
+            generationConfig: {
+              temperature: isRegenerate ? 0.85 : 0.5,
+              responseMimeType: "application/json",
+              responseSchema: {
+                type: "OBJECT",
+                properties: {
+                  rekomendasi: {
+                    type: "ARRAY",
+                    items: {
+                      type: "OBJECT",
+                      properties: {
+                        judul: { type: "STRING" },
+                        sumberNama: { type: "STRING" },
+                        tipeSumber: { type: "STRING" },
+                        ringkasan: { type: "STRING" },
+                        tautan: { type: "STRING" },
+                      },
+                      required: ["judul", "sumberNama", "tipeSumber", "ringkasan"],
+                    },
+                  },
+                },
+                required: ["rekomendasi"],
+              },
+            },
+          };
+          const fallbackText = await callGeminiWithRetry(fallbackPayload);
+          parsed = parseJsonSafely(fallbackText);
+        }
+
         const list = Array.isArray(parsed?.rekomendasi) ? parsed.rekomendasi.slice(0, 3) : [];
         if (list.length === 0) {
           throw new Error("Daftar rekomendasi kajian terbaru kosong.");
