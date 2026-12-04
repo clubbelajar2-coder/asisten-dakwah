@@ -5,7 +5,7 @@ Aplikasi web untuk membantu khatib, ustadz, dan pendakwah menyusun naskah khutba
 [assets/preview.png]
 
 ## Live Demo
-👉 **[Buka Asisten Dakwah](https://username-kamu.github.io/asisten-dakwah/)**
+👉 **[Buka Asisten Dakwah](https://clubbelajar2-coder.github.io/asisten-dakwah/)**
 
 ## Fitur Utama
 - **3 Sumber Materi:** Susun naskah dari tema/judul, transkrip kajian YouTube, atau bedah ayat/hadits.
@@ -24,4 +24,4 @@ Aplikasi web untuk membantu khatib, ustadz, dan pendakwah menyusun naskah khutba
 ## Cara Menjalankan Secara Lokal
 1. Clone repositori ini:
    ```bash
-   git clone [https://github.com/username-kamu/asisten-dakwah.git](https://github.com/username-kamu/asisten-dakwah.git)
+   git clone https://github.com/clubbelajar2-coder/asisten-dakwah.git
